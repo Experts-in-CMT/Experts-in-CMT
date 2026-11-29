@@ -111,6 +111,13 @@
   color: var(--primary);
 }
 
+/* H3 titles (homepage showcase) keep the H2 title's rhythm. */
+h3.dr-list__title {
+  line-height: var(--h2-lh);
+  margin-top: var(--h2-mt);
+  margin-bottom: var(--h2-mb);
+}
+
 /* Category badge: color dot + pill, grouped and vertically centered,
    pinned to the top-right so it never shifts with the title. */
 .dr-list__cat {

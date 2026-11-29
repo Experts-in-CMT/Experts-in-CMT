@@ -25,12 +25,15 @@ if (!defined("ABSPATH")) {
 
 if (!function_exists("eic_dr_render_list_item")) {
     /**
-     * @param int $post_id
+     * @param int    $post_id
+     * @param string $heading_tag Title element: "h2" (default) or "h3" where
+     *                            the list sits under its own H2.
      * @return string Row HTML.
      */
-    function eic_dr_render_list_item($post_id)
+    function eic_dr_render_list_item($post_id, $heading_tag = "h2")
     {
         $post_id = (int) $post_id;
+        $heading_tag = $heading_tag === "h3" ? "h3" : "h2";
 
         $cat = function_exists("eic_dr_post_category")
             ? eic_dr_post_category($post_id)
@@ -70,9 +73,9 @@ if (!function_exists("eic_dr_render_list_item")) {
 
                 <div class="dr-list__body">
                     <div class="dr-list__head">
-                        <h2 class="dr-list__title"><?php echo esc_html(
+                        <<?php echo $heading_tag; ?> class="dr-list__title"><?php echo esc_html(
                             $title
-                        ); ?></h2>
+                        ); ?></<?php echo $heading_tag; ?>>
                         <?php if ($cat_name !== ""): ?>
                             <span class="dr-list__cat">
                                 <span class="dr-list__dot" aria-hidden="true"></span>

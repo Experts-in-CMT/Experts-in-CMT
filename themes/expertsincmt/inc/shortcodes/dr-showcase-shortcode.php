@@ -288,7 +288,8 @@ add_shortcode("dr_showcase", function ($atts) {
     foreach ($ids as $id) {
         $id = (int) $id;
         if ($id > 0 && get_post_status($id) === "publish") {
-            $rows[] = eic_dr_render_list_item($id);
+            // H3: on the homepage these rows sit under the section's own H2.
+            $rows[] = eic_dr_render_list_item($id, "h3");
         }
     }
 

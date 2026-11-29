@@ -66,7 +66,7 @@ if (!function_exists("expertsincmt_enqueue_styles")):
             "expertsincmt-style",
             get_parent_theme_file_uri("style.css"),
             [],
-            wp_get_theme()->get("Version")
+            null
         );
     }
 endif;
@@ -463,7 +463,7 @@ function cmt_layout_header_banner_shortcode()
 
     ob_start();
     include get_template_directory() . "/templates/header-banner.php";
-    return ob_get_clean();
+    return EIC_NOAUTOP_MARK . ob_get_clean();
 }
 add_shortcode("header_banner", "cmt_layout_header_banner_shortcode");
 

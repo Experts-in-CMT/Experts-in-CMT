@@ -145,6 +145,10 @@
   flex-direction: column;
 }
 
+.dnsmi-modal__form .dnsmi-modal__submit {
+  margin-top: 24px;
+}
+
 /* Label spacing */
 .dnsmi-modal__label {
   display: block;

@@ -46,5 +46,5 @@ add_shortcode("do_not_sell_modal", function () {
     include $template;
     $html = ob_get_clean();
 
-    return shortcode_unautop($html);
+    return EIC_NOAUTOP_MARK . $html;
 });

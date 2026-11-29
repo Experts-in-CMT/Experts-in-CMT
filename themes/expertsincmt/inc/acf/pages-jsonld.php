@@ -61,8 +61,18 @@ add_action(
             return;
         }
 
-        $title = get_the_title($post_id);
+        // The static front page's post title is "Home"; name it for the site.
+        $title = is_front_page()
+            ? get_bloginfo("name")
+            : get_the_title($post_id);
         $url = get_permalink($post_id);
+
+        $description = "";
+        if (function_exists("YoastSEO")) {
+            $description = trim(
+                (string) YoastSEO()->meta->for_post($post_id)->description
+            );
+        }
         $aspect = trim((string) get_field("aspect", $post_id));
         $audience = get_field("medical_audience", $post_id);
         $last_reviewed = trim(
@@ -115,6 +125,10 @@ add_action(
             "publisher" => ["@id" => $org_id],
             "isPartOf" => ["@id" => $site_id],
         ];
+
+        if ($description !== "") {
+            $schema["description"] = $description;
+        }
 
         if ($aspect !== "") {
             $schema["aspect"] = ucfirst($aspect);

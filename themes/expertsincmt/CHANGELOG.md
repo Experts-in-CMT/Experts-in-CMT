@@ -79,6 +79,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Homepage Dorsal Root post titles are H3, under the section's H2 (`dr-list-item.php`, `dr-showcase-shortcode.php`, `dr-loop.css`)**
+  - The four post titles in the homepage showcase were H2, the same level as their section heading. The list item renderer now takes an optional heading level and the showcase asks for H3. The Dorsal Root archive keeps H2.
+  - `dr-loop.css` gives the H3 title the H2 title's line height and margins, so the homepage looks the same.
+  - inc/content/loops/dr-list-item.php
+  - inc/shortcodes/dr-showcase-shortcode.php
+  - assets/css/dr-loop.css
+
+- **Homepage schema names the site and carries a description (`inc/acf/pages-jsonld.php`)**
+  - The homepage's MedicalWebPage block took its name from the page's post title, "Home". On the front page it now uses the site name, "Experts in CMT".
+  - Every page with Schema Markup fields now includes a `description`, taken from the page's Yoast meta description when one is set.
+  - inc/acf/pages-jsonld.php
+
+- **Stray closing paragraph tags removed from the header banner and the Do Not Sell popup (`functions.php`, `do-not-sell-modal-shortcode.php`, `do-not-sell.css`)**
+  - Both shortcodes sit in Shortcode blocks, so WordPress ran `wpautop` over their finished markup and left unmatched `</p>` tags on every page. Both now prefix their output with `EIC_NOAUTOP_MARK`.
+  - The gap above the popup's submit button came from one of those accidental paragraphs, so `do-not-sell.css` now sets 24px above the button itself.
+  - functions.php
+  - inc/shortcodes/do-not-sell-modal-shortcode.php
+  - assets/css/do-not-sell.css
+
+- **Theme stylesheet no longer carries a version query (`functions.php`)**
+  - The `expertsincmt-style` enqueue passed the theme version, so `style.css` was served as `style.css?ver=5.0.0`. It now passes `null` like every other theme asset, so no theme URL carries a cache-busting query.
+  - functions.php
+
 - **Concept-word searches no longer conjure a spurious subtype (`platform-search-variables.php`)**
   - A query that is itself a glossary term (`pathogenic`, `variant`, `monogenic`) now skips the publication-metadata subtype matching, so a generic word that appears in a single paper's title no longer produces an unrelated Type, Subtype, and Gene. These queries return content only, led by the term's own glossary entry.
   - inc/search/platform-search-variables.php
