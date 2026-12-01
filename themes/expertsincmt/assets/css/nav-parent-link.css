@@ -73,9 +73,15 @@
 .wp-block-navigation a.wp-block-navigation-item__content:focus {
   outline: none;
 }
-.wp-block-navigation a.wp-block-navigation-item__content:focus-visible {
-  outline: 2px solid rgba(23, 71, 119, 0.35);
+.wp-block-navigation a.wp-block-navigation-item__content:focus-visible,
+.wp-block-navigation button.wp-block-navigation-item__content:focus-visible {
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
+}
+
+/* Square ring on button parents */
+.wp-block-navigation button.wp-block-navigation-item__content {
+  border-radius: 0;
 }
 
 /* Underline when on its page or an ancestor page */

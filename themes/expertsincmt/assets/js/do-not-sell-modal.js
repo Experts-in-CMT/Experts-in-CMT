@@ -81,43 +81,68 @@ document.addEventListener('DOMContentLoaded', function() {
 	/* ========================================================================
 	 *  OPEN HANDLER
 	 * ======================================================================== */
+	let lastTrigger = null;
+
+	function openModal(trigger) {
+		lastTrigger = trigger || null;
+		modal.classList.add('is-active');
+		modal.setAttribute('aria-hidden', 'false');
+		const first = modal.querySelector('.dnsmi-modal__input') || closeBtn;
+		if (first) first.focus();
+	}
+
+	function closeModal() {
+		if (!modal.classList.contains('is-active')) return;
+		modal.classList.remove('is-active');
+		modal.setAttribute('aria-hidden', 'true');
+		dnsmiResetScreens();
+		if (lastTrigger && document.contains(lastTrigger)) lastTrigger.focus();
+		lastTrigger = null;
+	}
+
 	document
 		.querySelectorAll('a[href="#do-not-sell-my-info"]')
 		.forEach(link => {
 			link.addEventListener('click', function(e) {
 				e.preventDefault();
-				modal.classList.add('is-active');
+				openModal(link);
 			});
 		});
+
+	// Keep Tab inside the open dialog
+	modal.addEventListener('keydown', function(e) {
+		if (e.key !== 'Tab') return;
+		const items = Array.from(
+			modal.querySelectorAll('button, input, select, textarea, a[href]')
+		).filter(el => el.offsetParent !== null);
+		if (!items.length) return;
+		const first = items[0];
+		const last = items[items.length - 1];
+		if (e.shiftKey && document.activeElement === first) {
+			e.preventDefault();
+			last.focus();
+		} else if (!e.shiftKey && document.activeElement === last) {
+			e.preventDefault();
+			first.focus();
+		}
+	});
 
 	/* ========================================================================
 	 *  CLOSE HANDLERS
 	 * ======================================================================== */
 
-	closeBtn.addEventListener('click', () => {
-		modal.classList.remove('is-active');
-		dnsmiResetScreens();
-	});
+	closeBtn.addEventListener('click', closeModal);
 
 	modal.addEventListener('click', function(e) {
-		if (!dialog.contains(e.target)) {
-			modal.classList.remove('is-active');
-			dnsmiResetScreens();
-		}
+		if (!dialog.contains(e.target)) closeModal();
 	});
 
 	document.addEventListener('keyup', function(e) {
-		if (e.key === 'Escape') {
-			modal.classList.remove('is-active');
-			dnsmiResetScreens();
-		}
+		if (e.key === 'Escape') closeModal();
 	});
 
 	modal.querySelectorAll('[data-dnsmi-close]').forEach(el => {
-		el.addEventListener('click', () => {
-			modal.classList.remove('is-active');
-			dnsmiResetScreens();
-		});
+		el.addEventListener('click', closeModal);
 	});
 
 	/* ========================================================================
@@ -137,6 +162,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
 			// ADD success-active class
 			modal.classList.add('success-active');
+
+			// Move focus to the confirmation
+			const done = success.querySelector('[data-dnsmi-close]');
+			if (done) done.focus();
 
 			if (!isAdmin && dnsmiLink) {
 				dnsmiLink.textContent = "Your data will not be sold to any 3rd party.";

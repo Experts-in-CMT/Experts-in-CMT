@@ -407,7 +407,7 @@ add_shortcode("gene_browser", function ($atts = []) {
 .gbx-check.is-disabled{opacity:.4;cursor:not-allowed}
 .gbx-check.is-disabled input{cursor:not-allowed}
 .gbx-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem;flex-basis:100%;width:100%}
-.gbx-actions select{width:auto;flex:0 0 auto;font:13px "Manrope",sans-serif;padding:.5rem calc(var(--ctrl-pad-x,14px) * 2) .5rem .6rem;border:1px solid var(--gbd);border-radius:10px;background-color:#fff;color:var(--gtx)}
+.gbx-actions select{width:auto;flex:0 0 auto;font:13px "Manrope",sans-serif;padding:.5rem calc(var(--ctrl-pad-x,14px) * 2) .5rem .6rem;border:1px solid var(--gmut);border-radius:10px;background-color:#fff;color:var(--gtx)}
 .gbx-btn{padding:.5rem 1rem;font:600 13px "Manrope",sans-serif;letter-spacing:.03em;color:var(--gp);background:#fff;border:1px solid var(--gbd);border-radius:20px;cursor:pointer}
 .gbx-allowlist{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;padding:.6rem 1rem;background:color-mix(in srgb,var(--gpl) 10%,#fff);border:1px solid var(--gbd);border-radius:14px}
 .gbx-allowlist__label{font-weight:600;color:var(--gp)}

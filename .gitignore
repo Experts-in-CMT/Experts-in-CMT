@@ -48,3 +48,7 @@ ai1wm-backups/
 # Whitelist ACF local JSON groups
 !acf-json/
 !acf-json/*.json
+
+# Version-controlled page content
+!page-content/
+!page-content/**

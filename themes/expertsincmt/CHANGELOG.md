@@ -13,6 +13,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Rebuilt home page (`front-page.css`, `front-page.js`)**
+  - New layout: the Experts in CMT introduction beside the platform search, five entry-point cards, the common confusions as a list, and an "Explore More" path from What Is CMT? through to genes.
+  - Buttons keep their highlight after the pointer moves away.
+  - assets/css/front-page.css
+  - assets/js/front-page.js
+  - functions.php
+
 - **Breathing questions surface the CMT and Breathing content (`platform-search.php`, `platform-search-variables.php`)**
   - A query mentioning `breathing`, `respiratory`, or `lung` now leads with the CMT and Breathing hub page followed by the dedicated breathing articles, where native relevance had buried the hub under pages that only mention the word once. Shares the post-build topic-anchor step with the genetic-testing guidance.
   - inc/search/platform-search.php
@@ -42,6 +49,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - mu-plugins/eic-subtype-maintenance.php
 
 ### Changed
+
+- **Home page no longer shows the header banner (`header-banner.php`)**
+  - The rebuilt home page has its own introduction and heading.
+  - templates/header-banner.php
+
+- **Editor color palette uses the EIC colors (`theme.json`)**
+  - Primary, Primary Light, Muted, and Border replace the five stock accent colors.
+  - theme.json
 
 - **Every EIC tool page opens as a tab of the hub (`eic-admin-tools.php`, `eic-admin-tools.css`)**
   - The shared header shell now renders the Site Tools tab strip with the tool's category highlighted and an All tools link above the title, in place of the navy brand bar (kept only as a fallback when the hub file is absent). Tool pages widen to 1200px to match the hub so the strip and panel line up; tab labels no longer wrap, and below 1100px the strip wraps as a row of pills over a detached panel.
@@ -78,6 +93,44 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - templates/gene-fields-template.php
 
 ### Fixed
+
+- **Faint text meets contrast standards (`main.css`, `entry-points.css`, `dr-showcase.css`, `subtype-browser-loop.css`, filter stylesheets)**
+  - Card captions, field labels, gene names on subtype cards, and search placeholders are darker.
+  - assets/css/main.css
+  - assets/css/entry-points.css
+  - assets/css/dr-showcase.css
+  - assets/css/subtype-browser-loop.css
+  - assets/css/subtype-browser-filters.css
+  - assets/css/dr-filter.css
+  - assets/css/glossary-filter.css
+
+- **"Do Not Sell My Data" dialog works with a keyboard and a screen reader (`do-not-sell-modal.js`, `do-not-sell.css`, `do-not-sell-modal.php`)**
+  - The dialog is hidden until opened, keeps focus inside while open, and returns focus to the footer link on close.
+  - assets/js/do-not-sell-modal.js
+  - assets/css/do-not-sell.css
+  - templates/do-not-sell-modal.php
+
+- **Form field outlines are easier to see (`main.css`, filter stylesheets, `gene-browser-table.php`)**
+  - Search fields and dropdowns in the browsers, glossary, Dorsal Root, and contact form have a darker outline.
+  - assets/css/main.css
+  - assets/css/subtype-browser-filters.css
+  - assets/css/dr-filter.css
+  - assets/css/glossary-filter.css
+  - inc/shortcodes/gene-browser-table.php
+
+- **Main menu works from the keyboard (`nav-parent-link.js`, `nav-parent-link.css`)**
+  - Learn and Genetics open like About: a click, tap, or Enter shows the submenu, and Tab moves through it.
+  - Every menu item shows the same focus outline during keyboard navigation.
+  - assets/js/nav-parent-link.js
+  - assets/css/nav-parent-link.css
+
+- **Type dots on subtype cards show their type color (`subtype-browser-loop.css`)**
+  - Every dot was the same light blue.
+  - assets/css/subtype-browser-loop.css
+
+- **Links no longer fade on hover (`main.css`)**
+  - Links keep their color; the underline still thickens.
+  - assets/css/main.css
 
 - **Homepage Dorsal Root post titles are H3, under the section's H2 (`dr-list-item.php`, `dr-showcase-shortcode.php`, `dr-loop.css`)**
   - The four post titles in the homepage showcase were H2, the same level as their section heading. The list item renderer now takes an optional heading level and the showcase asks for H3. The Dorsal Root archive keeps H2.

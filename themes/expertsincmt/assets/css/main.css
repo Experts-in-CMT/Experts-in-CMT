@@ -176,7 +176,6 @@ a {
 a:hover,
 a:focus {
   text-decoration-thickness: 2px; /* stronger underline on hover/focus */
-  opacity: 0.9;
 }
 
 /* === Lists === */
@@ -355,7 +354,8 @@ textarea {
 
 input::placeholder,
 textarea::placeholder {
-  color: #9aa0a6;
+  color: var(--muted);
+  opacity: 1;
 }
 
 /* Focus ring (accessible, no tints) */
@@ -1450,7 +1450,7 @@ h2.wp-block-heading {
   width: 100%;
   height: 44px;
   padding: 10px 14px;
-  border: 1px solid #d6d9de;
+  border: 1px solid var(--muted);
   border-radius: 12px;
   background: #fff;
   font-size: 15px;
@@ -1959,7 +1959,7 @@ h2.wp-block-heading {
   min-width: 0;
   height: 40px; /* same as CLEAR */
   padding: 0 1.25em;
-  border: 1.25px solid #d4d4d4;
+  border: 1.25px solid var(--muted);
   border-radius: 14px;
   background-color: #fff;
   color: #1f2937;
@@ -2177,7 +2177,7 @@ h2.wp-block-heading {
 .site-searchwrap .site-search input[type="search"] {
   height: 46px;
   padding: 10px 14px;
-  border: 1.5px solid #d6d9de;
+  border: 1.5px solid var(--muted);
   border-radius: 14px;
   background: #fff;
   font-size: 15px;
@@ -2188,7 +2188,7 @@ h2.wp-block-heading {
 
 /* placeholder text styling */
 .site-searchwrap .site-search input[type="search"]::placeholder {
-  color: #9aa2af;
+  color: var(--muted);
   font-size: 14px;
 }
 
@@ -2751,7 +2751,7 @@ a.dr-more:not([href]):focus {
 .wpforms-container .wpforms-field select {
   font-size: 1rem !important;
   padding: 0.75rem 1rem !important;
-  border: 1px solid #d0d7de !important;
+  border: 1px solid var(--muted) !important;
   border-radius: 8px !important;
   background: #fff !important;
   width: 100% !important;

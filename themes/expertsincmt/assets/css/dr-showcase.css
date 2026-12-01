@@ -115,7 +115,7 @@
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--primary-light, #5ea0c9);
+  color: var(--muted, #555555);
 }
 
 .eic-dr-spotlight__head {
@@ -182,7 +182,7 @@
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #9aa2ac; /* the card system's caption gray */
+  color: var(--muted, #555555);
 }
 
 .eic-dr-spotlight__value {

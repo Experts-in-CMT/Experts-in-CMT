@@ -59,6 +59,18 @@ function eicToggleSubmenu(item) {
 	return isOpen;
 }
 
+// Keyboard: Enter or Space toggles a parent link's submenu
+function eicParentKeyToggle(e, item) {
+	if (e.key !== 'Enter' && e.key !== ' ') return false;
+	if (!item || !item.classList.contains('has-child') || isMobileNav()) return false;
+	if (e.currentTarget.tagName !== 'A') return false;
+	e.preventDefault();
+	e.stopPropagation();
+	if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+	eicToggleSubmenu(item);
+	return true;
+}
+
 // pointerup / touchend / click all fire for a single tap; only act on the
 // first so the submenu toggles once per tap instead of flickering.
 function eicMobileToggleGuarded(item) {
@@ -91,7 +103,6 @@ function eicMobileToggleGuarded(item) {
 			a.style.background = 'transparent';
 			a.style.border = '0';
 			a.style.boxShadow = 'none';
-			a.style.outline = 'none';
 			a.style.borderRadius = '0';
 			a.style.padding = '';
 			a.style.pointerEvents = 'auto';
@@ -228,6 +239,7 @@ function eicMobileToggleGuarded(item) {
 			passive: false
 		});
 		link.addEventListener('keydown', function(e) {
+			if (eicParentKeyToggle(e, item)) return;
 			if (e.key === 'Enter' || e.keyCode === 13) navHandler(e);
 		}, {
 			capture: true,
@@ -305,17 +317,7 @@ function eicMobileToggleGuarded(item) {
    ============================================================ */
 
 /* --- HARD ROUTES: force parent item navigation --- */
-const NAV_ROUTES = [
-
-	{
-		text: 'Genetics',
-		url: '/genetics'
-	},
-	{
-		text: 'Learn',
-		url: '/learn'
-	},
-];
+const NAV_ROUTES = [];
 
 
 function labelText(el) {
@@ -332,6 +334,9 @@ function bindHardRoute(el, url) {
 		el = a;
 	} else {
 		el.setAttribute('href', url);
+	}
+	if (el.closest('.has-child') && !el.hasAttribute('aria-expanded')) {
+		el.setAttribute('aria-expanded', 'false');
 	}
 
 	const navNow = (e) => {
@@ -360,6 +365,7 @@ function bindHardRoute(el, url) {
 	el.addEventListener(
 		'keydown',
 		(e) => {
+			if (eicParentKeyToggle(e, el.closest('.has-child'))) return;
 			if (e.key === 'Enter' || e.keyCode === 13) navNow(e);
 		}, {
 			capture: true,

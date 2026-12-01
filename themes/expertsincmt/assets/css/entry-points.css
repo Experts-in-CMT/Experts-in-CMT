@@ -176,7 +176,7 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #9aa2ac; /* the card system's caption gray */
+  color: var(--muted, #555555);
 }
 
 .eic-ep-card__list {

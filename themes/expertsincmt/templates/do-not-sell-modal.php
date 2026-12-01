@@ -27,13 +27,13 @@
  */
 ?>
 
-<div id="dnsmi-modal" class="dnsmi-modal" aria-hidden="true" role="dialog" aria-modal="true">
+<div id="dnsmi-modal" class="dnsmi-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="dnsmi-modal-title">
     <div class="dnsmi-modal__overlay" data-dnsmi-close></div>
 
     <div class="dnsmi-modal__dialog" role="document">
         <button class="dnsmi-modal__close" type="button" aria-label="Close" data-dnsmi-close>×</button>
 
-        <h2 class="dnsmi-modal__title">Do Not Sell My Data</h2>
+        <h2 id="dnsmi-modal-title" class="dnsmi-modal__title">Do Not Sell My Data</h2>
 
         <div class="dnsmi-modal__content">
             <p>You have the right to request that your personal data not be sold. To make this request, complete this form.</p>
