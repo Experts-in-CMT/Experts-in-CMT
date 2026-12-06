@@ -177,7 +177,7 @@ $sort_clear_url =
                 "newest"
             ); ?>>Newest to Oldest</option>
         </select>
-        <a href="#" class="genes-sort__clear" role="button">CLEAR</a>
+        <a href="#" class="genes-sort__clear" role="button">Clear</a>
         <?php foreach ($keep as $k => $v) {
             if (in_array($k, ["gd_sort", "gd_paged"], true)) {
                 continue;
@@ -190,7 +190,7 @@ $sort_clear_url =
                 );
             }
         } ?>
-        <noscript><button type="submit" class="genes-sort__btn">Apply</button></noscript>
+        <noscript><button type="submit" class="genes-sort__btn button">Apply</button></noscript>
     </form>
 </div>
 

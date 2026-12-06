@@ -50,7 +50,7 @@
         wp_strip_all_tags(preg_replace("/<br\s*\/?>/i", "", $dnsmi_btn))
     );
     ?>
-    <button type="submit" class="dnsmi-modal__submit"><?php echo esc_html(
+    <button type="submit" class="dnsmi-modal__submit button"><?php echo esc_html(
         $dnsmi_btn
     ); ?></button>
 
@@ -60,7 +60,7 @@
     <p class="dnsmi-modal__success-message">
         Your request has been received. Your personal data will not be sold or transferred to a third party.
     </p>
-    <button type="button" class="dnsmi-modal__submit" data-dnsmi-close>Close</button>
+    <button type="button" class="dnsmi-modal__submit button" data-dnsmi-close>Close</button>
 </div>
 
 

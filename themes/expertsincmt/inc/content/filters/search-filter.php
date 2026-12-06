@@ -57,7 +57,7 @@ if (!shortcode_exists("search_filter")) {
 
             <!-- ACTIONS -->
             <div class="site-search__actions" id="site-search-hint">
-              <button type="submit" class="site-search__btn">SEARCH</button>
+              <button type="submit" class="site-search__btn button">SEARCH</button>
               <a class="site-search__reset" href="<?php echo $reset_url; ?>">RESET</a>
             </div>
 
@@ -76,7 +76,7 @@ if (!shortcode_exists("search_filter")) {
                 }
             } ?>
 
-            <noscript><button type="submit">Apply</button></noscript>
+            <noscript><button type="submit" class="button">Apply</button></noscript>
           </div>
         </div>
       </form>

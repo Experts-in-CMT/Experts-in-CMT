@@ -17,8 +17,20 @@
 
 .vmech {
   --vm-radius: 14px;
+  position: relative;
+  left: 50%;
+  width: 100vw;
+  max-width: 1180px;
+  transform: translateX(-50%);
+  padding-inline: 12px;
   margin: 1.5rem 0 2.5rem;
   color: var(--text, #1c2530);
+}
+
+@media (max-width: 600px) {
+  .vmech {
+    padding-inline: 0;
+  }
 }
 
 /* ---- Sticky column header (mirrors the gene browser) ----
@@ -81,7 +93,6 @@
   min-width: 260px;
 }
 
-.vmech-filter__label,
 .vmech-sr {
   position: absolute;
   width: 1px;
@@ -203,11 +214,8 @@
   border: 1px solid var(--border, #e2e6ea);
   border-radius: 20px;
   cursor: pointer;
-}
-
-.vmech-reset:hover,
-.vmech-collapse:hover {
-  border-color: var(--primary-light, #5ea0c9);
+  text-transform: none;
+  letter-spacing: normal;
 }
 
 .vmech-count {

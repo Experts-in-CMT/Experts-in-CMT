@@ -400,6 +400,7 @@ add_shortcode("gene_browser", function ($atts = []) {
 .gbx-detail__body a:focus-visible,.gbx-func summary:focus-visible,.gbx-ids summary:focus-visible{outline:2px solid var(--gp);outline-offset:2px;border-radius:2px}
 .gbx-group{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:0;padding:0;border:0}
 .gbx-legend{width:100%;margin:0 0 2px;padding:0;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gmut)}
+.gbx-legend--search{display:block;margin-bottom:8px;font-size:14px}
 .gbx-check{display:inline-flex;align-items:center;gap:8px;font-size:14px;line-height:1.2;cursor:pointer;user-select:none;color:var(--gtx)}
 .gbx-check input{width:18px;height:18px;margin:0;border-radius:5px;accent-color:var(--gp);cursor:pointer}
 .gbx-check .gbx-ct{color:var(--gmut);font-variant-numeric:tabular-nums}
@@ -408,10 +409,10 @@ add_shortcode("gene_browser", function ($atts = []) {
 .gbx-check.is-disabled input{cursor:not-allowed}
 .gbx-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem;flex-basis:100%;width:100%}
 .gbx-actions select{width:auto;flex:0 0 auto;font:13px "Manrope",sans-serif;padding:.5rem calc(var(--ctrl-pad-x,14px) * 2) .5rem .6rem;border:1px solid var(--gmut);border-radius:10px;background-color:#fff;color:var(--gtx)}
-.gbx-btn{padding:.5rem 1rem;font:600 13px "Manrope",sans-serif;letter-spacing:.03em;color:var(--gp);background:#fff;border:1px solid var(--gbd);border-radius:20px;cursor:pointer}
+.gbx-btn{padding:.5rem 1rem;font:600 13px "Manrope",sans-serif;letter-spacing:.03em;text-transform:none;color:var(--gp);background:#fff;border:1px solid var(--gbd);border-radius:20px;cursor:pointer}
 .gbx-allowlist{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;padding:.6rem 1rem;background:color-mix(in srgb,var(--gpl) 10%,#fff);border:1px solid var(--gbd);border-radius:14px}
+.gbx-allowlist[hidden]{display:none}
 .gbx-allowlist__label{font-weight:600;color:var(--gp)}
-.gbx-btn:hover{border-color:var(--gpl)}
 .gbx-count{font-size:13px;color:var(--gmut);white-space:nowrap}
 .gbx-count b{color:var(--gtx)}
 .gbx-az{flex-basis:100%;display:flex;flex-wrap:wrap;gap:2px;margin-top:2px;padding-top:12px;border-top:1px solid var(--gbd)}
@@ -547,14 +548,14 @@ add_shortcode("gene_browser", function ($atts = []) {
 <div class="gbx" data-total="<?php echo (int) $total_genes; ?>">
   <div class="gbx-filter" id="gbx-filter" role="search">
     <label class="gbx-filter__search">
-      <span class="gbx-sr">Search gene, name, alias, locus, or subtype</span>
+      <span class="gbx-legend gbx-legend--search">Search the Browser</span>
       <input type="search" class="gbx-search" placeholder="ex: MFN2, mitofusin 2, 1p36.22, HGNC:16877…" autocomplete="off" spellcheck="false" />
     </label>
 
     <!-- Gene-set allowlist chip (gb_genes deep links, e.g. from search) -->
     <div class="gbx-allowlist" hidden>
       <span class="gbx-allowlist__label"></span>
-      <button type="button" class="gbx-btn gbx-allowlist__clear">CLEAR GENE SET</button>
+      <button type="button" class="gbx-btn gbx-allowlist__clear button">Clear gene set</button>
     </div>
 
     <fieldset class="gbx-group">
@@ -600,8 +601,8 @@ add_shortcode("gene_browser", function ($atts = []) {
         <option value="chr">Sort: by chromosome</option>
         <option value="yr">Sort: earliest described</option>
       </select>
-      <button type="button" class="gbx-btn gbx-toggleall">OPEN ALL</button>
-      <button type="button" class="gbx-btn gbx-reset">RESET</button>
+      <button type="button" class="gbx-btn gbx-toggleall button">Open all</button>
+      <button type="button" class="gbx-btn gbx-reset">Reset</button>
       <span class="gbx-count" aria-live="polite">Showing <b><?php echo (int) $total_genes; ?></b> genes</span>
       <div class="gbx-az" role="group" aria-label="Jump to gene by initial letter"><?php foreach (str_split("ABCDEFGHIJKLMNOPQRSTUVWXYZ") as $L): ?><button type="button" class="gbx-azl" data-l="<?php echo esc_attr(
     $L
@@ -1115,7 +1116,7 @@ add_shortcode("gene_browser", function ($atts = []) {
   toggleBtn.addEventListener('click', function () {
     allOpen = !allOpen;
     rows.forEach(function (r) { if (!r.hidden) { setOpen(r, allOpen); } });
-    toggleBtn.textContent = allOpen ? 'CLOSE ALL' : 'OPEN ALL';
+    toggleBtn.textContent = allOpen ? 'Close all' : 'Open all';
   });
   root.querySelector('.gbx-reset').addEventListener('click', function () {
     facets.forEach(function (f) { f.checked = false; });
@@ -1123,7 +1124,7 @@ add_shortcode("gene_browser", function ($atts = []) {
     chrSel.value = ''; sortSel.value = 'sym';
     geneAllow = null; updateAllowChip();
     rows.forEach(function (r) { setOpen(r, false); });
-    allOpen = false; toggleBtn.textContent = 'OPEN ALL';
+    allOpen = false; toggleBtn.textContent = 'Open all';
     sortRows(); apply(); syncUrl(true);
   });
   if (allowClear) {

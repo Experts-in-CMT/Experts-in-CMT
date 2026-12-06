@@ -109,6 +109,15 @@
   }
 }
 
+/* Compact card: no summary */
+.eic-dr-spotlight--compact {
+  display: block;
+}
+.eic-dr-spotlight--compact .eic-dr-spotlight__summary {
+  padding: 0;
+  border: 0;
+}
+
 .eic-dr-spotlight__eyebrow {
   margin: 0 0 0.6rem;
   font-size: 12px;

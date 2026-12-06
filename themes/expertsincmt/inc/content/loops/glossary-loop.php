@@ -179,7 +179,7 @@ add_shortcode("glossary_loop", function ($atts = []) {
                    remove_query_arg(["alpha", "g_paged"], $page_url)
                )
            ); ?>">
-          CLEAR
+          Clear
         </a>
 
         <?php if ($qs !== ""): ?>

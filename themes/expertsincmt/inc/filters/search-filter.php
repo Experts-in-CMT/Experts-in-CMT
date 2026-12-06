@@ -70,7 +70,7 @@ if (!shortcode_exists("search_filter")) {
 
             <!-- ACTIONS (two buttons, same classes) -->
             <div class="genes-filter__actions" id="genes-filter-hint">
-              <button type="submit" class="genes-filter__btn">APPLY FILTERS</button>
+              <button type="submit" class="genes-filter__btn button">APPLY FILTERS</button>
               <a class="genes-filter__link" href="<?php echo $reset_url; ?>">RESET</a>
             </div>
 
@@ -89,7 +89,7 @@ if (!shortcode_exists("search_filter")) {
                 }
             } ?>
 
-            <noscript><button type="submit">Apply</button></noscript>
+            <noscript><button type="submit" class="button">Apply</button></noscript>
           </div>
         </div>
       </form>

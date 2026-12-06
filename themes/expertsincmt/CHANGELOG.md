@@ -13,12 +13,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **Rebuilt home page (`front-page.css`, `front-page.js`)**
-  - New layout: the Experts in CMT introduction beside the platform search, five entry-point cards, the common confusions as a list, and an "Explore More" path from What Is CMT? through to genes.
-  - Buttons keep their highlight after the pointer moves away.
-  - assets/css/front-page.css
-  - assets/js/front-page.js
+- **Browser stats line on its own (`gene-browser-hero-shortcode.php`, `variant-mechanism-hero-shortcode.php`)**
+  - The Gene Browser and Variant Mechanisms totals can be placed anywhere on the page, including under the page title in the banner.
+  - inc/shortcodes/gene-browser-hero-shortcode.php
+  - inc/shortcodes/variant-mechanism-hero-shortcode.php
+  - assets/css/gene-browser-stats.css
+  - templates/header-banner.php
+
+- **Read More sections (`read-more.css`, `read-more.js`)**
+  - Long reference sections can now show a short teaser with a Read More button that opens the full text in place.
+  - A section heading can also act as the button, with the text hidden until it is opened.
+  - assets/css/read-more.css
+  - assets/js/read-more.js
   - functions.php
+
+- **Two-column lead row (`read-more.css`)**
+  - A page's opening text can sit beside a card on wide screens and stack above it on smaller ones.
+  - assets/css/read-more.css
+
+- **Dataset download card (`dataset-download.php`)**
+  - The dataset download can be shown as a card with version, format, license, and how to cite.
+  - inc/shortcodes/dataset-download.php
+
+- **Featured Subtype card options (`dr-showcase-shortcode.php`)**
+  - The card's label can be set per page, and its summary text can be turned off for a shorter card.
+  - inc/shortcodes/dr-showcase-shortcode.php
+  - assets/css/dr-showcase.css
+
+- **Rebuilt home page (`front-page.css`)**
+  - New layout: the Experts in CMT introduction beside the platform search, five entry-point cards, the common confusions as a list, and an "Explore More" path from What Is CMT? through to genes.
+  - assets/css/front-page.css
 
 - **Breathing questions surface the CMT and Breathing content (`platform-search.php`, `platform-search-variables.php`)**
   - A query mentioning `breathing`, `respiratory`, or `lung` now leads with the CMT and Breathing hub page followed by the dedicated breathing articles, where native relevance had buried the hub under pages that only mention the word once. Shares the post-build topic-anchor step with the genetic-testing guidance.
@@ -49,6 +73,70 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - mu-plugins/eic-subtype-maintenance.php
 
 ### Changed
+
+- **One hover effect for every button (`main.css`)**
+  - Buttons are solid blue and lift slightly with a soft shadow on hover, the same way everywhere. The home page, the header search, and the Reset and Clear buttons keep their own look.
+  - assets/css/main.css
+  - assets/css/front-page.css
+  - inc/content/filters/dr-filter.php
+  - inc/content/filters/glossary-search-filter.php
+  - inc/content/filters/search-filter.php
+  - inc/content/filters/subtype-browser-filter.php
+  - inc/content/loops/dr-posts.php
+  - inc/content/loops/subtype-browser-loop.php
+  - inc/filters/search-filter.php
+  - inc/search/platform-search-filter.php
+  - inc/search/platform-search.css
+  - inc/shortcodes/dataset-download.php
+  - inc/shortcodes/gene-browser-table.php
+  - inc/shortcodes/variant-mechanism-table.php
+  - templates/do-not-sell-modal.php
+
+- **Button labels in sentence case (`dr-filter.php`, `glossary-search-filter.php`, `subtype-browser-filter.php`, `gene-browser-table.php`)**
+  - Search, Browse, Reset, Clear, Open all, and Close all replace the all-capital labels.
+  - inc/content/filters/dr-filter.php
+  - inc/content/filters/glossary-search-filter.php
+  - inc/content/filters/subtype-browser-filter.php
+  - inc/content/loops/dr-posts.php
+  - inc/content/loops/glossary-loop.php
+  - inc/content/loops/subtype-browser-loop.php
+  - inc/shortcodes/gene-browser-table.php
+  - templates/parts/section-dorsal-root.php
+  - assets/css/dr-filter.css
+  - assets/css/glossary-filter.css
+  - assets/css/subtype-browser-filters.css
+  - assets/css/section-dorsal-root.css
+  - assets/css/variant-mechanism.css
+  - assets/css/main.css
+
+- **Reset buttons on the Gene Browser and Variant Mechanisms Browser (`main.css`)**
+  - Both match the Reset button on the Subtype Browser.
+  - assets/css/main.css
+
+- **Search fields on the three browsers (`gene-browser-table.php`, `subtype-browser-filter.php`, `variant-mechanism-table.php`)**
+  - Each search field has a visible label, "Search the Browser".
+  - inc/shortcodes/gene-browser-table.php
+  - inc/content/filters/subtype-browser-filter.php
+  - inc/shortcodes/variant-mechanism-table.php
+  - assets/css/main.css
+  - assets/css/subtype-browser-filters.css
+  - assets/css/variant-mechanism.css
+
+- **Header search button (`main.css`)**
+  - The Search button has a white fill and a thinner border, matching the search field beside it.
+  - assets/css/main.css
+
+- **More space above the Subtype Browser totals on phones (`subtype-browser-filters.css`)**
+  - The totals line no longer sits tight against the filter panel.
+  - assets/css/subtype-browser-filters.css
+
+- **Subtype Browser totals label (`fragment-loop-subtype-browser.php`)**
+  - The totals line now reads "Currently Cataloged".
+  - inc/content/loops/partials/fragment-loop-subtype-browser.php
+
+- **Home page totals label (`subtype-browser-totals-inline.php`)**
+  - The line under the subtype and gene totals now reads "Currently Cataloged".
+  - inc/shortcodes/subtype-browser-totals-inline.php
 
 - **Home page no longer shows the header banner (`header-banner.php`)**
   - The rebuilt home page has its own introduction and heading.
@@ -93,6 +181,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - templates/gene-fields-template.php
 
 ### Fixed
+
+- **Browser pages and the Glossary on tablets and small laptops (`main.css`, `read-more.css`, `gene-browser-stats.css`)**
+  - Filters, tables, and cards stay inside the screen and line up with the text above them.
+  - The stats line under the page title wraps instead of being cut off.
+  - assets/css/main.css
+  - assets/css/read-more.css
+  - assets/css/gene-browser-stats.css
+
+- **Empty "Clear gene set" bar on the Gene Browser (`gene-browser-table.php`)**
+  - The bar now appears only when a gene set from search is active.
+  - inc/shortcodes/gene-browser-table.php
 
 - **Faint text meets contrast standards (`main.css`, `entry-points.css`, `dr-showcase.css`, `subtype-browser-loop.css`, filter stylesheets)**
   - Card captions, field labels, gene names on subtype cards, and search placeholders are darker.

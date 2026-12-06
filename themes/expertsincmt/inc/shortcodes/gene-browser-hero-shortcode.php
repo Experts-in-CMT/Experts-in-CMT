@@ -12,7 +12,8 @@
  *  Shortcode: [gene_browser_hero]
  * ------------------------------------------------------------
  *  Renders the Gene Browser app hero: background image, title,
- *  intro copy, and a stats line. Sibling of [variant_mechanism_hero]
+ *  intro copy, and a stats line. stats="only" renders the stats
+ *  line alone. Sibling of [variant_mechanism_hero]
  *  and [genes_hero]; same overlay pattern (image as a CSS custom
  *  property, left-side fade driven by two ACF Range fields), so
  *  the tools open the same way. Kept as its own component with its
@@ -43,10 +44,13 @@ if (shortcode_exists("gene_browser_hero")) {
     return;
 }
 
-add_shortcode("gene_browser_hero", function () {
+add_shortcode("gene_browser_hero", function ($atts = []) {
     if (is_admin()) {
         return "";
     }
+
+    $atts = shortcode_atts(["stats" => ""], $atts, "gene_browser_hero");
+    $stats_only = strtolower(trim((string) $atts["stats"])) === "only";
 
     $post_id = get_queried_object_id();
 
@@ -74,7 +78,7 @@ add_shortcode("gene_browser_hero", function () {
     $subtypes_count = $subtypes_count !== "" ? $subtypes_count : null;
     $chromosomes_count = $chromosomes_count !== "" ? $chromosomes_count : null;
 
-    if (!$img && $title === "" && $intro === "") {
+    if (!$stats_only && !$img && $title === "" && $intro === "") {
         return "";
     }
 
@@ -103,6 +107,59 @@ add_shortcode("gene_browser_hero", function () {
         '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">' .
         '<path d="M6 3l12 18M18 3L6 21" stroke-linecap="round"/><circle cx="12" cy="12" r="1.8"/>' .
         "</svg>";
+
+    $render_stats = function () use (
+        $genes_count,
+        $subtypes_count,
+        $chromosomes_count,
+        $icon_genes,
+        $icon_subtypes,
+        $icon_chromosomes
+    ) { ?>
+    <div class="gbx-hero__stats">
+      <?php $rendered = 0; ?>
+
+      <?php if ($genes_count !== null): ?>
+      <div class="gbx-hero__stat">
+        <span class="gbx-hero__stat-icon" aria-hidden="true"><?php echo $icon_genes; ?></span>
+        <span class="gbx-hero__stat-text"><strong><?php echo esc_html(
+            $genes_count
+        ); ?></strong> CMT disease genes cataloged</span>
+      </div>
+      <?php $rendered++; ?>
+      <?php endif; ?>
+
+      <?php if ($subtypes_count !== null): ?>
+      <?php if ($rendered > 0): ?><span class="gbx-hero__stat-divider" aria-hidden="true"></span><?php endif; ?>
+      <div class="gbx-hero__stat">
+        <span class="gbx-hero__stat-icon" aria-hidden="true"><?php echo $icon_subtypes; ?></span>
+        <span class="gbx-hero__stat-text"><strong><?php echo esc_html(
+            $subtypes_count
+        ); ?></strong> classified subtypes</span>
+      </div>
+      <?php $rendered++; ?>
+      <?php endif; ?>
+
+      <?php if ($chromosomes_count !== null): ?>
+      <?php if ($rendered > 0): ?><span class="gbx-hero__stat-divider" aria-hidden="true"></span><?php endif; ?>
+      <div class="gbx-hero__stat">
+        <span class="gbx-hero__stat-icon" aria-hidden="true"><?php echo $icon_chromosomes; ?></span>
+        <span class="gbx-hero__stat-text"><strong><?php echo esc_html(
+            $chromosomes_count
+        ); ?></strong> chromosomes</span>
+      </div>
+      <?php $rendered++; ?>
+      <?php endif; ?>
+    </div>
+    <?php };
+
+    if ($stats_only) {
+        ob_start(); ?>
+<div class="gbx-stats">
+<?php $render_stats(); ?>
+</div>
+        <?php return ob_get_clean();
+    }
 
     ob_start();
     ?>
@@ -143,41 +200,7 @@ add_shortcode("gene_browser_hero", function () {
       <p class="gbx-hero__intro"><?php echo esc_html($intro); ?></p>
     <?php endif; ?>
 
-    <div class="gbx-hero__stats">
-      <?php $rendered = 0; ?>
-
-      <?php if ($genes_count !== null): ?>
-      <div class="gbx-hero__stat">
-        <span class="gbx-hero__stat-icon" aria-hidden="true"><?php echo $icon_genes; ?></span>
-        <span class="gbx-hero__stat-text"><strong><?php echo esc_html(
-            $genes_count
-        ); ?></strong> CMT disease genes cataloged</span>
-      </div>
-      <?php $rendered++; ?>
-      <?php endif; ?>
-
-      <?php if ($subtypes_count !== null): ?>
-      <?php if ($rendered > 0): ?><span class="gbx-hero__stat-divider" aria-hidden="true"></span><?php endif; ?>
-      <div class="gbx-hero__stat">
-        <span class="gbx-hero__stat-icon" aria-hidden="true"><?php echo $icon_subtypes; ?></span>
-        <span class="gbx-hero__stat-text"><strong><?php echo esc_html(
-            $subtypes_count
-        ); ?></strong> classified subtypes</span>
-      </div>
-      <?php $rendered++; ?>
-      <?php endif; ?>
-
-      <?php if ($chromosomes_count !== null): ?>
-      <?php if ($rendered > 0): ?><span class="gbx-hero__stat-divider" aria-hidden="true"></span><?php endif; ?>
-      <div class="gbx-hero__stat">
-        <span class="gbx-hero__stat-icon" aria-hidden="true"><?php echo $icon_chromosomes; ?></span>
-        <span class="gbx-hero__stat-text"><strong><?php echo esc_html(
-            $chromosomes_count
-        ); ?></strong> chromosomes</span>
-      </div>
-      <?php $rendered++; ?>
-      <?php endif; ?>
-    </div>
+    <?php $render_stats(); ?>
 
   </div>
 </section>

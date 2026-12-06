@@ -130,6 +130,19 @@
   border: 0;
 }
 
+/* Search label is visible */
+.genesdb-filter-wrap .genes-filter__field--search .genes-filter__label {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+}
+
+.genesdb-filter-wrap .genes-filter__actions {
+  align-self: flex-end;
+}
+
 /* Inputs */
 .genesdb-filter-wrap .genes-filter select,
 .genesdb-filter-wrap .genes-filter input[type="search"] {
@@ -267,14 +280,12 @@
   line-height: 1.2;
   font-size: 15px;
   font-weight: 600;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
+  letter-spacing: normal;
+  text-transform: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 48px;
-  transition: background-color 0.15s ease, color 0.15s ease,
-    border-color 0.15s ease, box-shadow 0.25s ease;
 }
 
 .genesdb-filter-wrap .genes-filter__btn:hover,
@@ -299,8 +310,8 @@
   color: #8b1b1b;
   font-size: 15px;
   font-weight: 600;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
+  letter-spacing: normal;
+  text-transform: none;
   text-decoration: none;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease,
@@ -410,5 +421,12 @@
   .genesdb-filter-wrap .genes-sort__clear {
     min-block-size: 36px;
     font-size: 13px;
+  }
+}
+
+/* Space above the totals line on phones */
+@media (max-width: 600px) {
+  .genesdb-filter-wrap {
+    padding-bottom: var(--space-5);
   }
 }

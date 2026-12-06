@@ -335,7 +335,7 @@ add_shortcode("variant_mechanism_table", function ($atts = []) {
 
   <div class="vmech-filter" id="vmech-filter" role="search">
     <label class="vmech-filter__search">
-      <span class="vmech-filter__label">Search subtype, gene, or rationale</span>
+      <span class="vmech-filter__label">Search the Browser</span>
       <input type="search" class="vmech-search"
              placeholder="ex: CMT2A, MFN2, dominant-negative, aggregation..."
              autocomplete="off" spellcheck="false" />
@@ -383,7 +383,7 @@ add_shortcode("variant_mechanism_table", function ($atts = []) {
     </fieldset>
 
     <div class="vmech-filter__actions">
-      <button type="button" class="vmech-collapse">Close all</button>
+      <button type="button" class="vmech-collapse button">Close all</button>
       <button type="button" class="vmech-reset">Reset</button>
       <span class="vmech-count" aria-live="polite">Showing <b><?php echo (int) $total; ?></b> subtypes</span>
     </div>

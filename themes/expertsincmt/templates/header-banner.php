@@ -66,6 +66,24 @@ if (!$img && $title === "" && $intro === "") {
     return; // nothing to render
 }
 
+// Post tags plus inline icons.
+$intro_tags = wp_kses_allowed_html("post");
+$intro_tags["svg"] = [
+    "viewbox" => true,
+    "width" => true,
+    "height" => true,
+    "fill" => true,
+    "stroke" => true,
+    "stroke-width" => true,
+    "aria-hidden" => true,
+];
+$intro_tags["path"] = [
+    "d" => true,
+    "stroke-linecap" => true,
+    "stroke-linejoin" => true,
+];
+$intro_tags["circle"] = ["cx" => true, "cy" => true, "r" => true];
+
 $style = "";
 if ($img && is_array($img) && !empty($img["url"])) {
     $style .= "--banner-img:url('" . esc_url($img["url"]) . "');";
@@ -88,7 +106,7 @@ $style .= "--banner-fade-end-mobile:" . $fade_end_mobile . "%;";
       <?php endif; ?>
       <?php if ($intro): ?>
         <div class="header-banner__intro">
-          <?php echo wp_kses_post($intro); ?>
+          <?php echo wp_kses($intro, $intro_tags); ?>
         </div>
       <?php endif; ?>
     </div>

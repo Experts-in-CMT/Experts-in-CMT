@@ -116,15 +116,13 @@ form.site-search[data-loop="gl"] .site-search__btn {
   line-height: 1.2;
   font-size: 15px;
   font-weight: 600;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
+  letter-spacing: normal;
+  text-transform: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 48px;
   height: auto;
-  transition: background-color 0.15s ease, color 0.15s ease,
-    border-color 0.15s ease, box-shadow 0.25s ease;
 }
 
 form.site-search[data-loop="gl"] .site-search__btn:hover,
@@ -150,8 +148,8 @@ form.site-search[data-loop="gl"] .site-search__reset {
   color: #8b1b1b;
   font-size: 15px;
   font-weight: 600;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
+  letter-spacing: normal;
+  text-transform: none;
   text-decoration: none;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease,

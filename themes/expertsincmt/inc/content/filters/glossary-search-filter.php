@@ -93,8 +93,8 @@ if (!shortcode_exists("glossary_search_filter")) {
 
       <!-- ACTIONS -->
       <div class="site-search__actions" id="site-search-hint">
-        <button type="submit" class="site-search__btn">SEARCH</button>
-        <a class="site-search__reset" data-reset="true" href="<?php echo $reset_url; ?>">RESET</a>
+        <button type="submit" class="site-search__btn button">Search</button>
+        <a class="site-search__reset" data-reset="true" href="<?php echo $reset_url; ?>">Reset</a>
       </div>
 
       <?php // Preserve other GET params (keep alpha; drop qs + pagination)
@@ -111,7 +111,7 @@ if (!shortcode_exists("glossary_search_filter")) {
           }
       } ?>
 
-      <noscript><button type="submit">Apply</button></noscript>
+      <noscript><button type="submit" class="button">Apply</button></noscript>
     </div>
   </div>
 </form>

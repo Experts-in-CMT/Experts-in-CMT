@@ -17,8 +17,10 @@
  * CSV, README, and license. No email capture, no gate — a direct link,
  * matching the open CC BY 4.0 release.
  *
- * Renders nothing if no build exists yet. Optional attribute:
+ * Renders nothing if no build exists yet. Optional attributes:
  *   label="Download the dataset"   button text.
+ *   card="on"                      card layout; enclosed text is the citation.
+ *   title="CMT Gene Browser"       card title.
  *
  * Auto-loaded via the inc/shortcodes glob; styles are inline (printed
  * once) so no separate stylesheet is needed.
@@ -29,12 +31,18 @@ if (!defined("ABSPATH")) {
     exit();
 }
 
-add_shortcode("eic_dataset_download", function ($atts = []) {
+add_shortcode("eic_dataset_download", function ($atts = [], $content = "") {
     $atts = shortcode_atts(
-        ["label" => "Download the dataset"],
+        [
+            "label" => "Download the dataset",
+            "card" => "off",
+            "title" => "CMT Gene Browser",
+        ],
         $atts,
         "eic_dataset_download"
     );
+    $is_card = strtolower(trim((string) $atts["card"])) === "on";
+    $cite = trim(wp_kses_post((string) $content));
 
     $up = wp_upload_dir();
     $dir = trailingslashit($up["basedir"]) . "eic-datasets";
@@ -59,22 +67,81 @@ add_shortcode("eic_dataset_download", function ($atts = []) {
         $style =
             "<style>" .
             ".eic-dl{margin:1.5rem 0}" .
-            ".eic-dl__btn{display:inline-block;padding:.85rem 1.6rem;border-radius:10px;background:var(--primary,#173a63);color:#fff;font-weight:600;text-decoration:none;transition:transform .12s ease,box-shadow .12s ease}" .
-            ".eic-dl__btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgb(14 42 84 / 18%)}" .
+            ".eic-dl__btn.button{text-transform:none;letter-spacing:normal}" .
             ".eic-dl__meta{margin:.6rem 0 0;font-size:13px;color:var(--muted,#6b7480)}" .
             /* Mobile: opt out of the main.css 18px floor. p.eic-dl__meta
                (0,1,1) ties the floor's `.wp-site-blocks p` and wins on
                source order (this block renders after main.css). */
             "@media (max-width:600px){p.eic-dl__meta{font-size:13px !important}}" .
             ".eic-dl__hint{margin:.35rem 0 0;font-size:12px;color:var(--muted,#6b7480)}" .
+            ".eic-dl-card:hover,.eic-dl-card:focus-within{transform:none;outline:0;box-shadow:var(--gl-card-shadow,0 8px 24px rgb(14 42 84 / 5%));border-color:var(--gl-card-border,var(--border,#e5e7eb))}" .
+            ".eic-dl-card__cite{margin:0 0 1rem}" .
+            ".eic-dl-card__cite p{margin:.15rem 0 0;font-size:.9rem;line-height:1.55;overflow-wrap:anywhere}" .
+            ".eic-dl-card{--h2-mt:0}" .
+            ".eic-dl-card .eic-dr-spotlight__head{flex-wrap:wrap;gap:.75rem .55rem}" .
+            ".eic-dl-card .eic-dr-spotlight__main{position:relative}" .
+            ".eic-dl-card .eic-dl__btn{position:absolute;top:0;right:0}" .
+            ".eic-dl-card__cite:last-child{margin-bottom:0}" .
+            ".eic-dl-card .eic-dr-spotlight__summary{display:none;margin-top:0}" .
+            "@media (max-width:767px){.eic-dl-card .eic-dr-spotlight__summary{display:flex}.eic-dl-card .eic-dl__btn{position:static}}" .
             "</style>";
+    }
+
+    if ($is_card) {
+        $facts = [
+            ["Version", $ver],
+            ["Updated", $built],
+            ["Format", "ZIP: JSON, CSV"],
+            ["License", "CC BY 4.0"],
+        ];
+        ob_start();
+        ?>
+    <?php echo $style; ?>
+    <article class="eic-dr-spotlight eic-dr-spotlight--compact eic-dl-card">
+      <div class="eic-dr-spotlight__main">
+        <p class="eic-dr-spotlight__eyebrow">Dataset</p>
+        <div class="eic-dr-spotlight__head">
+          <span class="eic-dr-spotlight__dot" aria-hidden="true"></span>
+          <h2 class="eic-dr-spotlight__title"><?php echo esc_html(
+              $atts["title"]
+          ); ?></h2>
+          <a class="eic-dl__btn button btn-filled" href="<?php echo esc_url(
+              $url
+          ); ?>" download="<?php echo esc_attr($file); ?>"><?php echo esc_html(
+    $atts["label"]
+); ?></a>
+        </div>
+        <div class="eic-dr-spotlight__attrs">
+          <?php foreach ($facts as $f): ?>
+            <div class="eic-dr-spotlight__attr">
+              <span class="eic-dr-spotlight__label"><?php echo esc_html(
+                  $f[0]
+              ); ?></span>
+              <span class="eic-dr-spotlight__value"><?php echo esc_html(
+                  $f[1]
+              ); ?></span>
+            </div>
+          <?php endforeach; ?>
+        </div>
+        <?php if ($cite !== ""): ?>
+          <div class="eic-dl-card__cite">
+            <span class="eic-dr-spotlight__label">How to Cite</span>
+            <p><?php echo $cite; ?></p>
+          </div>
+        <?php endif; ?>
+      </div>
+      <div class="eic-dr-spotlight__summary">
+        <p class="eic-dl__hint">Trouble downloading? Some in-app browsers (Instagram, Facebook) block file downloads; open this page in Safari or Chrome instead.</p>
+      </div>
+    </article>
+        <?php return ob_get_clean();
     }
 
     ob_start();
     ?>
     <?php echo $style; ?>
     <div class="eic-dl">
-      <a class="eic-dl__btn" href="<?php echo esc_url($url); ?>" download="<?php echo esc_attr(
+      <a class="eic-dl__btn button btn-filled" href="<?php echo esc_url($url); ?>" download="<?php echo esc_attr(
           $file
       ); ?>"><?php echo esc_html($atts["label"]); ?></a>
       <p class="eic-dl__meta">Version <?php echo esc_html($ver); ?> &middot; <?php echo esc_html(

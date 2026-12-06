@@ -52,10 +52,13 @@ if (shortcode_exists("variant_mechanism_hero")) {
     return;
 }
 
-add_shortcode("variant_mechanism_hero", function () {
+add_shortcode("variant_mechanism_hero", function ($atts = []) {
     if (is_admin()) {
         return "";
     }
+
+    $atts = shortcode_atts(["stats" => ""], $atts, "variant_mechanism_hero");
+    $stats_only = strtolower(trim((string) $atts["stats"])) === "only";
 
     $post_id = get_queried_object_id();
 
@@ -82,7 +85,7 @@ add_shortcode("variant_mechanism_hero", function () {
         : null;
     $resolved_count = is_numeric($resolved_count) ? (int) $resolved_count : null;
 
-    if (!$img && $title === "" && $intro === "") {
+    if (!$stats_only && !$img && $title === "" && $intro === "") {
         return "";
     }
 
@@ -111,20 +114,14 @@ add_shortcode("variant_mechanism_hero", function () {
         '<path d="M9 12l2 2 4-4M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" stroke-linecap="round" stroke-linejoin="round"/>' .
         "</svg>";
 
-    ob_start();
-    ?>
-
-<section class="vmech-hero" style="<?php echo esc_attr($style); ?>">
-  <div class="vmech-hero__inner">
-
-    <?php if ($title !== ""): ?>
-      <h2 class="vmech-hero__title"><?php echo esc_html($title); ?></h2>
-    <?php endif; ?>
-
-    <?php if ($intro !== ""): ?>
-      <p class="vmech-hero__intro"><?php echo esc_html($intro); ?></p>
-    <?php endif; ?>
-
+    $render_stats = function () use (
+        $subtypes_count,
+        $categories_count,
+        $resolved_count,
+        $icon_subtypes,
+        $icon_categories,
+        $icon_resolved
+    ) { ?>
     <div class="vmech-hero__stats">
       <?php $stats_rendered = 0; ?>
 
@@ -160,6 +157,31 @@ add_shortcode("variant_mechanism_hero", function () {
       <?php $stats_rendered++; ?>
       <?php endif; ?>
     </div>
+    <?php };
+
+    if ($stats_only) {
+        ob_start(); ?>
+<div class="vmech-stats">
+<?php $render_stats(); ?>
+</div>
+        <?php return ob_get_clean();
+    }
+
+    ob_start();
+    ?>
+
+<section class="vmech-hero" style="<?php echo esc_attr($style); ?>">
+  <div class="vmech-hero__inner">
+
+    <?php if ($title !== ""): ?>
+      <h2 class="vmech-hero__title"><?php echo esc_html($title); ?></h2>
+    <?php endif; ?>
+
+    <?php if ($intro !== ""): ?>
+      <p class="vmech-hero__intro"><?php echo esc_html($intro); ?></p>
+    <?php endif; ?>
+
+    <?php $render_stats(); ?>
 
   </div>
 </section>

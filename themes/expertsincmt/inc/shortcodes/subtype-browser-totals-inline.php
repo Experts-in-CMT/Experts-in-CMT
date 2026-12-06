@@ -108,7 +108,7 @@ function eic_genes_totals_inline_shortcode() {
             . eic_gl_plural($gene_total, "Gene")
         );
         ?>
-        <br><span class="genes-totals-status">Currently Indexed</span>
+        <br><span class="genes-totals-status">Currently Cataloged</span>
         <?php if ($updated_label): ?>
             <br><span class="genes-totals-updated">Updated: <?php echo esc_html(
                 $updated_label

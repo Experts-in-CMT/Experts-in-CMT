@@ -488,7 +488,7 @@ if (!function_exists("_eicmt_gf_count_suffix")) {
 
 <!-- SEARCH -->
 <label class="genes-filter__field genes-filter__field--search">
-  <span class="genes-filter__label">Search by Subtype, Gene, Publication Author, Year of Discovery</span>
+  <span class="genes-filter__label">Search the Browser</span>
   <input
     type="search"
     name="qs"
@@ -505,10 +505,10 @@ if (!function_exists("_eicmt_gf_count_suffix")) {
 
 <!-- ACTIONS -->
 <div class="genes-filter__actions" id="genes-filter-hint">
-  <button type="submit" class="genes-filter__btn">BROWSE</button>
+  <button type="submit" class="genes-filter__btn button">Browse</button>
   <a class="genes-filter__link"
      href="<?php echo esc_url($reset_url); ?>"
-     data-role="genes-reset">RESET</a>
+     data-role="genes-reset">Reset</a>
 </div>
 
 <?php // Preserve other GET params (skip visible controls and gd_* we manage)
@@ -547,7 +547,7 @@ foreach ($_GET as $k => $v) {
     }
 } ?>
 
-<noscript><button type="submit">Apply</button></noscript>
+<noscript><button type="submit" class="button">Apply</button></noscript>
 
 <input type="hidden" name="gd_paged" value="<?php echo isset($_GET["gd_paged"])
     ? esc_attr(wp_unslash($_GET["gd_paged"]))

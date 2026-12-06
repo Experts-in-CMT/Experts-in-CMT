@@ -429,7 +429,6 @@ button[type="reset"] {
   vertical-align: middle;
   cursor: pointer;
   text-decoration: none;
-  transition: all 0.15s ease;
 }
 
 /* Hover + focus states */
@@ -526,18 +525,67 @@ a.wp-block-button__link {
   text-transform: uppercase;
   text-decoration: none;
   transition: background-color 0.15s ease, color 0.15s ease,
-    box-shadow 0.25s ease, border-color 0.15s ease;
+    border-color 0.15s ease, transform 0.12s ease, box-shadow 0.12s ease;
   cursor: pointer;
 }
 
-button:hover,
-input[type="submit"]:hover,
-input[type="button"]:hover,
-a.button:hover,
-a.wp-block-button__link:hover {
-  background-color: var(--primary); /* deep blue fill on hover */
-  color: #ffffff;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+/* Buttons: hover */
+.wp-element-button,
+.stk-block .stk-button,
+.eic-front__btn,
+.dr-more,
+.dr-feature__more {
+  transition: background-color 0.15s ease, color 0.15s ease,
+    border-color 0.15s ease, transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.button:hover,
+.wp-element-button:hover,
+.stk-button:hover,
+.eic-front__btn:hover,
+.dr-more:hover,
+.dr-feature__more:hover,
+.back-to-top.is-visible:hover {
+  transform: translateY(var(--btn-lift, -1px));
+  box-shadow: 0 8px 20px rgb(14 42 84 / 18%);
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --btn-lift: 0;
+  }
+}
+
+/* Buttons: blue fill */
+:is(.button, .wp-element-button, .stk-button, .dr-more, .dr-feature__more, .back-to-top):not(.eic-front *):not(header .wp-block-search__button):not(#dr-reset) {
+  background-color: var(--primary) !important;
+  color: #ffffff !important;
+  border-color: var(--primary) !important;
+}
+.stk-button:not(.eic-front *) .stk-button__inner-text {
+  color: #ffffff !important;
+}
+
+/* Reset buttons */
+button.gbx-reset,
+button.vmech-reset {
+  background-color: #fff5f5;
+  color: #8b1b1b;
+  border: 1.5px solid #f1bbbb;
+}
+button.gbx-reset:hover,
+button.gbx-reset:focus,
+button.vmech-reset:hover,
+button.vmech-reset:focus {
+  background-color: #fbecec;
+  border-color: #d33;
+  color: #8b1b1b;
+}
+
+/* Stackable hover filter off */
+.stk-block .stk-button.stk--hover-effect-darken:hover {
+  filter: none;
 }
 
 /* Focus & disabled states */
@@ -562,15 +610,11 @@ a.wp-block-button__link[aria-disabled="true"] {
 
 /* Optional: Filled variant when you *want* a solid CTA */
 .btn-filled,
+a.button.btn-filled,
 .wp-block-button.is-style-fill .wp-block-button__link {
   background-color: var(--primary);
   color: #ffffff;
   border: 1px solid var(--primary);
-}
-.btn-filled:hover,
-.wp-block-button.is-style-fill .wp-block-button__link:hover {
-  background-color: #123a61; /* slightly darker on hover */
-  border-color: #123a61;
 }
 
 /* ===== Primary Navigation (WP block nav) — normalize size & spacing ===== */
@@ -846,8 +890,6 @@ h2.wp-block-heading {
   align-items: center;
   line-height: 1.1;
   background: transparent;
-  transition: background-color 0.15s ease, color 0.15s ease,
-    border-color 0.15s ease;
   margin-top: 25px;
   margin-bottom: 25px;
   text-transform: uppercase;
@@ -1196,7 +1238,7 @@ h2.wp-block-heading {
 }
 
 /* Tablet: rows render as 2-up */
-@media (max-width: 980px) {
+@media (max-width: 1339.98px) {
   .dr-row {
     grid-template-columns: repeat(2, var(--dr-col));
   }
@@ -1208,7 +1250,7 @@ h2.wp-block-heading {
 }
 
 /* Mobile: rows render 1-up, full width */
-@media (max-width: 640px) {
+@media (max-width: 899.98px) {
   .dr-row,
   .dr-row--last[data-count="2"],
   .dr-row--last[data-count="1"] {
@@ -1292,8 +1334,9 @@ h2.wp-block-heading {
   cursor: pointer;
   opacity: 0;
   transform: translateY(8px);
-  transition: opacity 0.15s ease, transform 0.15s ease,
-    background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  transition: opacity 0.15s ease, transform 0.12s ease,
+    box-shadow 0.12s ease, background-color 0.15s ease, color 0.15s ease,
+    border-color 0.15s ease;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 .back-to-top.is-visible {
@@ -1500,8 +1543,6 @@ h2.wp-block-heading {
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  transition: background-color 0.15s ease, color 0.15s ease,
-    border-color 0.15s ease, box-shadow 0.25s ease;
 }
 .dr-filter .dr-filter-buttons .wp-block-button__link:first-child:hover,
 .dr-filter .dr-filter-buttons .wp-block-button__link:first-child:focus {
@@ -1995,12 +2036,10 @@ h2.wp-block-heading {
   color: #8b1b1b;
   font-size: 14px;
   font-weight: 600;
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
+  letter-spacing: normal;
+  text-transform: none;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease,
-    border-color 0.15s ease;
   margin-left: 2px;
 }
 .genes-sort--results .genes-sort__clear:hover,
@@ -2227,8 +2266,6 @@ h2.wp-block-heading {
   text-decoration: none;
   cursor: pointer;
 
-  transition: background-color 0.15s, color 0.15s, border-color 0.15s,
-    box-shadow 0.25s;
 }
 
 /* ========== Primary Button (SEARCH) ========== */
@@ -2284,8 +2321,6 @@ h2.wp-block-heading {
   text-align: center;
   text-transform: uppercase;
   text-decoration: none;
-  transition: background-color 0.15s ease, color 0.15s ease,
-    box-shadow 0.25s ease, border-color 0.15s ease;
   cursor: pointer;
 }
 
@@ -2332,8 +2367,6 @@ h2.wp-block-heading {
   text-decoration: none !important;
   cursor: pointer !important;
 
-  transition: background-color 0.15s ease, color 0.15s ease,
-    border-color 0.15s ease, box-shadow 0.25s ease !important;
 }
 
 /* Hover + focus */
@@ -2841,4 +2874,41 @@ a.dr-more:not([href]):focus {
 html,
 body {
   overflow-x: clip;
+}
+
+/* Browser tools */
+.entry-content :is(.vmech, .gbx) {
+  margin-top: 0;
+}
+
+.vmech-filter__label,
+.genesdb-filter-wrap .genes-filter__field--search .genes-filter__label {
+  display: block;
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Below 1280: content container */
+@media (min-width: 600.02px) and (max-width: 1279.98px) {
+  .entry-content :is(.vmech, .gbx, .genesdb-filter-wrap) {
+    left: auto;
+    width: auto;
+    max-width: none;
+    transform: none;
+    padding-inline: 0;
+  }
+}
+
+/* Header search button */
+header .header-search .wp-block-search__button {
+  border-width: 1px;
+  text-transform: none;
+  letter-spacing: normal;
+}
+header .header-search .wp-block-search__button:not(:hover):not(:focus-visible) {
+  background-color: var(--bg);
 }

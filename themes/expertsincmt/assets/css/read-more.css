@@ -1,0 +1,119 @@
+/**
+ * Copyright (c) 2025-2026 Kenneth Raymond
+ * All rights reserved.
+ *
+ * Part of the Experts in CMT platform.
+ * Do not copy, modify, or redistribute without permission.
+ */
+
+/*!
+ * ------------------------------------------------------------
+ * READ MORE
+ * ------------------------------------------------------------
+ */
+
+.eic-more.is-collapsed > :not(:first-child) {
+  display: none;
+}
+
+.eic-more.is-collapsed > :first-child {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+.wp-block-group.eic-more,
+.eic-more.wp-block-group > * + * {
+  margin-block-start: var(--wp--style--block-gap, 1.2rem);
+}
+
+.eic-more.wp-block-group > * + :is(h2, h3, h4) {
+  margin-block-start: var(--space-5);
+}
+
+.eic-more.is-short {
+  margin-block-end: var(--space-6);
+}
+
+/* Button-only */
+.eic-more.eic-more--button.is-collapsed > * {
+  display: none;
+}
+
+.eic-more--button.is-collapsed {
+  margin: 0;
+}
+
+.eic-more__heading {
+  --h2-mt: var(--space-6);
+  margin-bottom: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.eic-more__actions {
+  margin-top: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.eic-more__btn {
+  padding: 12px 24px;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+/* Two-column lead row */
+.wp-block-group.eic-lead-row {
+  display: grid;
+  gap: var(--space-5);
+  align-items: start;
+  max-width: var(--wp--style--global--content-size, 1000px);
+  margin-inline: auto;
+}
+
+.eic-lead-row > * {
+  margin: 0;
+  max-width: none;
+  box-sizing: border-box;
+}
+
+.eic-lead-row > .wp-block-group > p + p {
+  margin-block-start: var(--wp--style--block-gap, 1.2rem);
+}
+
+@media (min-width: 1280px) {
+  .wp-block-group.eic-lead-row {
+    max-width: 1180px;
+    grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
+    grid-template-rows: auto 1fr auto;
+    row-gap: 0;
+  }
+
+  /* Left column joins the grid */
+  .eic-lead-row > .wp-block-group {
+    display: contents;
+  }
+
+  .eic-lead-row > .wp-block-group > * {
+    grid-column: 1;
+  }
+
+  .eic-lead-row > :not(.wp-block-group) {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  /* Opened text: content container */
+  .eic-lead-row .eic-more--button {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: var(--wp--style--global--content-size);
+    margin-inline: auto;
+  }
+
+  .eic-lead-row .eic-more--button:not(.is-collapsed) {
+    margin-top: calc(var(--space-6) * 2);
+  }
+}

@@ -167,25 +167,6 @@ add_action("wp_enqueue_scripts", function () {
     );
 });
 
-// Front page script
-add_action("wp_enqueue_scripts", function () {
-    if (is_admin()) {
-        return;
-    }
-    $rel = "/assets/js/front-page.js";
-    $abs = get_stylesheet_directory() . $rel;
-    if (!file_exists($abs)) {
-        return;
-    }
-    wp_enqueue_script(
-        "eic-front-page",
-        get_stylesheet_directory_uri() . $rel,
-        [],
-        null,
-        true
-    );
-});
-
 /**
  * Keep the return-state script out of Cloudflare Rocket Loader.
  *
@@ -549,6 +530,19 @@ add_action("wp_enqueue_scripts", function () {
             true
         );
     }
+});
+
+// ============================================================
+// Read More collapsible
+// ============================================================
+add_action("wp_enqueue_scripts", function () {
+    wp_enqueue_script(
+        "eic-read-more",
+        get_stylesheet_directory_uri() . "/assets/js/read-more.js",
+        [],
+        null,
+        true
+    );
 });
 
 // =========================================================

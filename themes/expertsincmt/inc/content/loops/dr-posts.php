@@ -315,7 +315,7 @@ add_shortcode("dr_posts", function ($atts = []) {
                     ); ?>>Newest to Oldest</option>
                 </select>
 
-                <a class="genes-sort__clear" href="<?php echo $sort_clear_url; ?>">CLEAR</a>
+                <a class="genes-sort__clear" href="<?php echo $sort_clear_url; ?>">Clear</a>
 
                 <?php foreach ($keep as $k => $v) {
                     if (in_array($k, ["dr_sort", "dr_paged"], true)) {
@@ -329,7 +329,7 @@ add_shortcode("dr_posts", function ($atts = []) {
                         );
                     }
                 } ?>
-                <noscript><button type="submit" class="genes-sort__btn">Apply</button></noscript>
+                <noscript><button type="submit" class="genes-sort__btn button">Apply</button></noscript>
             </form>
         </div>
 

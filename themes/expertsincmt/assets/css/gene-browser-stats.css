@@ -1,0 +1,84 @@
+/**
+ * Copyright (c) 2025-2026 Kenneth Raymond
+ * All rights reserved.
+ *
+ * Part of the Experts in CMT platform.
+ * Do not copy, modify, or redistribute without permission.
+ */
+
+/*!
+ * ------------------------------------------------------------
+ * BROWSER STATS
+ * ------------------------------------------------------------
+ * [gene_browser_hero stats="only"]
+ * [variant_mechanism_hero stats="only"]
+ */
+
+.gbx-stats .gbx-hero__stats,
+.vmech-stats .vmech-hero__stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin: var(--space-4) 0 0;
+}
+
+.gbx-stats .gbx-hero__stat,
+.vmech-stats .vmech-hero__stat {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+.gbx-stats .gbx-hero__stat-icon,
+.vmech-stats .vmech-hero__stat-icon {
+  display: inline-flex;
+  color: var(--primary);
+}
+
+.gbx-stats .gbx-hero__stat-text strong,
+.vmech-stats .vmech-hero__stat-text strong {
+  font-weight: 600;
+}
+
+.gbx-stats .gbx-hero__stat-divider,
+.vmech-stats .vmech-hero__stat-divider {
+  width: 1px;
+  height: 1.2em;
+  background: var(--muted);
+  opacity: 0.3;
+}
+
+/* In the page hero */
+.header-banner__intro .gbx-stats .gbx-hero__stats,
+.header-banner__intro .vmech-stats .vmech-hero__stats {
+  margin: 0;
+  width: max-content;
+  max-width: calc(100vw - 4rem);
+}
+
+@media (min-width: 600.02px) and (max-width: 1279.98px) {
+  .header-banner__intro .gbx-stats .gbx-hero__stats,
+  .header-banner__intro .vmech-stats .vmech-hero__stats {
+    max-width: 62vw;
+  }
+
+  .header-banner__intro .gbx-stats .gbx-hero__stat-divider,
+  .header-banner__intro .vmech-stats .vmech-hero__stat-divider {
+    display: none;
+  }
+}
+
+.header-banner__intro .gbx-stats .gbx-hero__stat,
+.header-banner__intro .vmech-stats .vmech-hero__stat {
+  font-size: inherit;
+  color: inherit;
+}
+
+.header-banner__intro p + .gbx-stats,
+.header-banner__intro p + .vmech-stats {
+  margin-top: var(--space-2);
+}

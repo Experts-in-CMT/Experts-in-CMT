@@ -29,6 +29,8 @@
  *   genes card's gene/inheritance display rather than calling into the
  *   genes loop, so it never touches that code. Renders nothing when no
  *   subtype is selected.
+ *   Optional: eyebrow="..." replaces the card label; summary="off" hides
+ *   the summary text.
  *
  * Curate both in one admin screen (DR Showcase); the blocks assemble
  * themselves wherever they are placed, with no blocks to hand-build.
@@ -50,12 +52,16 @@ if (!function_exists("eic_dr_render_subtype_spotlight")) {
      * genes loop, so it never touches that code. The gene symbol is italicized
      * (roman for "Unknown").
      *
-     * @param int $post_id A subtype post ID.
+     * @param int   $post_id A subtype post ID.
+     * @param array $args    Optional: eyebrow (string), summary (bool).
      * @return string Spotlight HTML, or "" if the subtype is missing/unpublished.
      */
-    function eic_dr_render_subtype_spotlight($post_id)
+    function eic_dr_render_subtype_spotlight($post_id, $args = [])
     {
         $post_id = (int) $post_id;
+        $eyebrow =
+            trim((string) ($args["eyebrow"] ?? "")) ?: "Featured Subtype";
+        $show_summary = (bool) ($args["summary"] ?? true);
         if ($post_id <= 0 || get_post_status($post_id) !== "publish") {
             return "";
         }
@@ -217,11 +223,15 @@ if (!function_exists("eic_dr_render_subtype_spotlight")) {
 
         ob_start();
         ?>
-        <article class="eic-dr-spotlight" data-cmt-type="<?php echo esc_attr(
+        <article class="eic-dr-spotlight<?php echo $show_summary
+            ? ""
+            : " eic-dr-spotlight--compact"; ?>" data-cmt-type="<?php echo esc_attr(
             $type_class
         ); ?>">
           <div class="eic-dr-spotlight__main">
-            <p class="eic-dr-spotlight__eyebrow">Featured Subtype</p>
+            <p class="eic-dr-spotlight__eyebrow"><?php echo esc_html(
+                $eyebrow
+            ); ?></p>
             <div class="eic-dr-spotlight__head">
               <span class="eic-dr-spotlight__dot" aria-hidden="true"></span>
               <h3 class="eic-dr-spotlight__title">
@@ -249,7 +259,7 @@ if (!function_exists("eic_dr_render_subtype_spotlight")) {
             </div>
           </div>
           <div class="eic-dr-spotlight__summary">
-            <?php if ($summary !== ""): ?>
+            <?php if ($show_summary && $summary !== ""): ?>
               <div class="eic-dr-spotlight__summary-body">
                 <?php if ($summary_heading !== ""): ?>
                   <h4 class="eic-dr-spotlight__summary-title"><?php echo esc_html(
@@ -320,6 +330,12 @@ add_shortcode("dr_showcase", function ($atts) {
  * independently of the showcase.
  */
 add_shortcode("featured_subtype", function ($atts) {
+    $atts = shortcode_atts(
+        ["eyebrow" => "", "summary" => "on"],
+        $atts,
+        "featured_subtype"
+    );
+
     if (!function_exists("get_field")) {
         return "";
     }
@@ -329,5 +345,8 @@ add_shortcode("featured_subtype", function ($atts) {
         return "";
     }
 
-    return eic_dr_render_subtype_spotlight($sub_id);
+    return eic_dr_render_subtype_spotlight($sub_id, [
+        "eyebrow" => $atts["eyebrow"],
+        "summary" => strtolower(trim((string) $atts["summary"])) !== "off",
+    ]);
 });

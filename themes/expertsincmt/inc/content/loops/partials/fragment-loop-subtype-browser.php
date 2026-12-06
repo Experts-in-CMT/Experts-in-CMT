@@ -424,7 +424,7 @@ foreach ($filter_keys as $key) {
 
 <div class="genes-totals" aria-live="polite">
     <?php
-    echo esc_html($filters_active ? "Results: " : "Currently Curated: ");
+    echo esc_html($filters_active ? "Results: " : "Currently Cataloged: ");
     echo esc_html(eic_gl_plural($__total, "Subtype")) . " | ";
     echo esc_html(eic_gl_plural($__uniq, "Gene"));
 

@@ -69,7 +69,7 @@ $q = $featured_q->have_posts()
         <h2 id="dr-heading" class="dr-feature__title">The Dorsal Root</h2>
         <span class="dr-feature__more-wrap"><a class="dr-feature__more" href="<?php echo esc_url(
             home_url("/dorsal-root#blog")
-        ); ?>">More From The Dorsal Root</a></span>
+        ); ?>">More from The Dorsal Root</a></span>
     </div>
 
     <div class="dr-feature__grid">

@@ -59,7 +59,7 @@ if (!shortcode_exists("platform_search_filter")) {
           placeholder='Search the Platform...'
           autocomplete="off"
         />
-        <button type="submit" class="ps-btn">Search</button>
+        <button type="submit" class="ps-btn button btn-filled">Search</button>
 
       </div>
 

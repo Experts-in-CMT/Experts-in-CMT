@@ -1,0 +1,170 @@
+/* Hero preview */
+body:is(.page-id-2715, .page-id-1819, .page-id-5522, .page-id-5222) {
+  --eic-shell: 1000px;
+  --eic-gutter: var(--wp--style--root--padding-left, var(--space-4));
+}
+
+@media (min-width: 1280px) {
+  body:is(.page-id-2715, .page-id-1819, .page-id-5522, .page-id-5222) {
+    --eic-shell: 1180px;
+  }
+}
+
+/* Full-bleed banner */
+body:is(.page-id-2715, .page-id-1819, .page-id-5522, .page-id-5222) .header-banner {
+  --eic-fade-top: 0%;
+  --eic-fade-start: var(--banner-fade-start);
+  --eic-fade-end: var(--banner-fade-end);
+  left: 0;
+  width: 100%;
+  max-width: none;
+  transform: none;
+  padding-inline: 0;
+  border-radius: 0;
+  min-height: clamp(240px, 24vw, 320px);
+  align-items: flex-end;
+}
+
+body:is(.page-id-2715, .page-id-1819, .page-id-5522, .page-id-5222) .header-banner::before,
+body:is(.page-id-2715, .page-id-1819, .page-id-5522, .page-id-5222) .header-banner::after {
+  inset: 0;
+  border-radius: 0;
+}
+
+body:is(.page-id-2715, .page-id-1819, .page-id-5522, .page-id-5222) .header-banner::after {
+  background:
+    linear-gradient(to bottom, var(--bg) 0%, transparent var(--eic-fade-top)),
+    linear-gradient(to top, var(--bg) 0%, transparent 35%),
+    linear-gradient(
+      to right,
+      var(--bg) 0%,
+      var(--bg) var(--eic-fade-start),
+      transparent var(--eic-fade-end)
+    );
+}
+
+body:is(.page-id-2715, .page-id-1819, .page-id-5522, .page-id-5222) .header-banner__inner {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: var(--space-5) max(var(--eic-gutter), calc((100% - var(--eic-shell)) / 2));
+}
+
+body:is(.page-id-2715, .page-id-1819, .page-id-5522, .page-id-5222) .header-banner__title {
+  text-align: left;
+}
+
+body:is(.page-id-2715, .page-id-1819, .page-id-5522, .page-id-5222) .header-banner__intro {
+  position: static;
+  margin: 0;
+  text-align: left;
+}
+
+@media (max-width: 600px) {
+  body:is(.page-id-2715, .page-id-1819, .page-id-5522, .page-id-5222) .header-banner {
+    --eic-fade-start: var(--banner-fade-start-mobile, 55%);
+    --eic-fade-end: var(--banner-fade-end-mobile, 100%);
+  }
+}
+
+/* Logo and search on top, nav at the hero bottom */
+@media (min-width: 600.02px) {
+  body:is(.page-id-2715, .page-id-1819, .page-id-5522, .page-id-5222) header.wp-block-template-part {
+    display: grid;
+    grid-template-columns:
+      minmax(var(--eic-gutter), 1fr)
+      minmax(0, var(--eic-shell))
+      minmax(var(--eic-gutter), 1fr);
+    grid-template-rows: auto 1fr auto;
+    align-items: center;
+  }
+
+  body:is(.page-id-2715, .page-id-1819, .page-id-5522, .page-id-5222) header.wp-block-template-part > .wp-block-spacer,
+  body:is(.page-id-2715, .page-id-1819, .page-id-5522, .page-id-5222) header.wp-block-template-part > .wp-block-separator,
+  body:is(.page-id-2715, .page-id-1819, .page-id-5522, .page-id-5222) header .stk-88dc9f4,
+  body:is(.page-id-2715, .page-id-1819, .page-id-5522, .page-id-5222) header .stk-bd0b7b2,
+  body:is(.page-id-2715, .page-id-1819, .page-id-5522, .page-id-5222) header .stk-cee3b4d,
+  body:is(.page-id-2715, .page-id-1819, .page-id-5522, .page-id-5222) header .stk-5e4c253,
+  body:is(.page-id-2715, .page-id-1819, .page-id-5522, .page-id-5222) header .stk-9ec6e51 .wp-block-spacer,
+  body:is(.page-id-2715, .page-id-1819, .page-id-5522, .page-id-5222) header .stk-3a29f7c {
+    display: none;
+  }
+
+  body:is(.page-id-2715, .page-id-1819, .page-id-5522, .page-id-5222) header .stk-1ce9f57,
+  body:is(.page-id-2715, .page-id-1819, .page-id-5522, .page-id-5222) header .stk-1ce9f57-column,
+  body:is(.page-id-2715, .page-id-1819, .page-id-5522, .page-id-5222) header .stk-454b6a7,
+  body:is(.page-id-2715, .page-id-1819, .page-id-5522, .page-id-5222) header .stk-454b6a7 > .stk-row {
+    display: contents;
+  }
+
+  body:is(.page-id-2715, .page-id-1819, .page-id-5522, .page-id-5222) header .stk-15a7156,
+  body:is(.page-id-2715, .page-id-1819, .page-id-5522, .page-id-5222) header .stk-9a351a9,
+  body:is(.page-id-2715, .page-id-1819, .page-id-5522, .page-id-5222) header .stk-9ec6e51 {
+    grid-row: 1;
+    z-index: 2;
+    flex: none;
+    width: auto;
+    max-width: none;
+    min-width: 0;
+    padding-block: var(--space-3);
+  }
+
+  body:is(.page-id-2715, .page-id-1819, .page-id-5522, .page-id-5222) header .stk-15a7156 { grid-column: 2; justify-self: start; }
+  body:is(.page-id-2715, .page-id-1819, .page-id-5522, .page-id-5222) header .stk-9ec6e51 { grid-column: 2; justify-self: end; width: min(340px, 45vw); }
+  body:is(.page-id-2715, .page-id-1819, .page-id-5522, .page-id-5222) header .stk-9ec6e51 .wp-block-search__inside-wrapper { flex-direction: row; }
+  body:is(.page-id-2715, .page-id-1819, .page-id-5522, .page-id-5222) header .stk-9ec6e51 .wp-block-search__button { width: auto; }
+  body:is(.page-id-2715, .page-id-1819, .page-id-5522, .page-id-5222) header .stk-9a351a9 {
+    grid-column: 2;
+    grid-row: 3;
+    padding-block: 0;
+  }
+
+  body:is(.page-id-2715, .page-id-1819, .page-id-5522, .page-id-5222) header .stk-9a351a9 .wp-block-navigation,
+  body:is(.page-id-2715, .page-id-1819, .page-id-5522, .page-id-5222) header .stk-9a351a9 .wp-block-navigation__container {
+    justify-content: flex-start;
+    gap: var(--space-5);
+  }
+
+  body:is(.page-id-2715, .page-id-1819, .page-id-5522, .page-id-5222) header .stk-9a351a9 .wp-block-navigation__container {
+    margin-bottom: 0;
+  }
+
+  body:is(.page-id-2715, .page-id-1819, .page-id-5522, .page-id-5222) header .stk-15a7156 .stk-column-wrapper,
+  body:is(.page-id-2715, .page-id-1819, .page-id-5522, .page-id-5222) header .stk-9a351a9 .stk-column-wrapper,
+  body:is(.page-id-2715, .page-id-1819, .page-id-5522, .page-id-5222) header .stk-9ec6e51 .stk-column-wrapper {
+    margin: 0 !important;
+  }
+
+  body:is(.page-id-2715, .page-id-1819, .page-id-5522, .page-id-5222) header .custom-logo {
+    width: 135px;
+    height: auto;
+  }
+
+  body:is(.page-id-2715, .page-id-1819, .page-id-5522, .page-id-5222) header > .stk-9690350 {
+    grid-column: 1 / -1;
+    grid-row: 1 / 4;
+    align-self: stretch;
+  }
+
+  body:is(.page-id-2715, .page-id-1819, .page-id-5522, .page-id-5222) .header-banner {
+    --eic-fade-top: 45%;
+    min-height: clamp(380px, 30vw, 460px);
+  }
+
+  body:is(.page-id-2715, .page-id-1819, .page-id-5522, .page-id-5222) .header-banner__inner {
+    padding-top: calc(81px + var(--space-3) * 3);
+    padding-bottom: calc(var(--space-6) * 2);
+  }
+}
+
+/* Tablet: stronger image fade */
+@media (min-width: 600.02px) and (max-width: 1279.98px) {
+  body:is(.page-id-2715, .page-id-1819, .page-id-5522, .page-id-5222) .header-banner {
+    --eic-fade-start: max(var(--banner-fade-start), 50%);
+    --eic-fade-end: max(var(--banner-fade-end), 80%);
+  }
+}
+
+/* Subtype Browser */
+body.page-id-1819 .entry-content .genes-hero { display: none; }
+body.page-id-1819 .entry-content .genesdb-filter-wrap { margin-top: 0; }
