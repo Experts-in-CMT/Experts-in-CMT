@@ -167,6 +167,31 @@ add_action("wp_enqueue_scripts", function () {
     );
 });
 
+// Front page script
+add_action("wp_enqueue_scripts", function () {
+    if (is_admin()) {
+        return;
+    }
+    $rel = "/assets/js/front-page.js";
+    $abs = get_stylesheet_directory() . $rel;
+    if (!file_exists($abs)) {
+        return;
+    }
+    wp_enqueue_script(
+        "eic-front-page",
+        get_stylesheet_directory_uri() . $rel,
+        [],
+        null,
+        true
+    );
+});
+
+// Logo is never lazy-loaded
+add_filter("wp_smush_lazyload_excluded_keywords", function ($keywords) {
+    $keywords[] = "custom-logo";
+    return $keywords;
+});
+
 /**
  * Keep the return-state script out of Cloudflare Rocket Loader.
  *
@@ -271,8 +296,6 @@ add_action(
     },
     20
 );
-
-// subtype-browser-hero.css is auto-loaded via the assets/css glob loader above.
 
 // Subtype Browser — custom type order (global, but opt-in via query var)
 add_action(
@@ -576,14 +599,6 @@ if (is_dir($loops_dir)) {
         require_once $file;
     }
 }
-
-// Glossary — fields template loader
-add_action("wp", function () {
-    if (is_singular("glossary")) {
-        include get_template_directory() .
-            "/templates/glossary-fields-template.php";
-    }
-});
 
 // --- ACF Field Groups ---
 $acf_dir = get_stylesheet_directory() . "/inc/acf/";

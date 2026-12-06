@@ -28,13 +28,13 @@
 
 /* Outer wrapper: widen to match genes-filter's card width */
 .site-searchwrap:has(form.site-search[data-loop="gl"]) {
-  max-width: 1180px;
+  max-width: var(--wp--style--global--wide-size, 1180px);
   padding-inline: 12px;
 }
 
 /* Card */
 form.site-search[data-loop="gl"] .site-search__bar {
-  max-width: 1180px;
+  max-width: var(--wp--style--global--wide-size, 1180px);
   margin-inline: auto;
   padding: 1.5rem;
   background: var(--bg);
@@ -143,9 +143,6 @@ form.site-search[data-loop="gl"] .site-search__reset {
   min-block-size: 48px;
   height: auto;
   border-radius: 16px;
-  border: 1.5px solid #f1bbbb;
-  background: #fff5f5;
-  color: #8b1b1b;
   font-size: 15px;
   font-weight: 600;
   letter-spacing: normal;
@@ -154,12 +151,6 @@ form.site-search[data-loop="gl"] .site-search__reset {
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease,
     border-color 0.15s ease;
-}
-
-form.site-search[data-loop="gl"] .site-search__reset:hover,
-form.site-search[data-loop="gl"] .site-search__reset:focus {
-  background-color: #fbecec;
-  border-color: #d33;
 }
 
 /* =========================================================

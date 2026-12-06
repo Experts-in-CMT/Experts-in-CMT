@@ -40,9 +40,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - inc/shortcodes/dr-showcase-shortcode.php
   - assets/css/dr-showcase.css
 
-- **Rebuilt home page (`front-page.css`)**
+- **Rebuilt home page (`front-page.css`, `front-page.js`)**
   - New layout: the Experts in CMT introduction beside the platform search, five entry-point cards, the common confusions as a list, and an "Explore More" path from What Is CMT? through to genes.
+  - Buttons keep their highlight after the pointer moves away.
   - assets/css/front-page.css
+  - assets/js/front-page.js
+  - functions.php
 
 - **Breathing questions surface the CMT and Breathing content (`platform-search.php`, `platform-search-variables.php`)**
   - A query mentioning `breathing`, `respiratory`, or `lung` now leads with the CMT and Breathing hub page followed by the dedicated breathing articles, where native relevance had buried the hub under pages that only mention the word once. Shares the post-build topic-anchor step with the genetic-testing guidance.
@@ -69,22 +72,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - mu-plugins/eic-security-headers.php
 
 - **Inheritance integrity check in Subtype Maintenance (`eic-subtype-maintenance.php`)**
-  - Check 7: flags orphan `inheritance_pattern` / `_inheritance_pattern` postmeta left by a retired field name (removed on apply) and any classified subtype whose `inheritance` is empty or off its registered choices (review only; Check 1 reconciles against the taxonomy). Scan first, read only until applied.
+  - Check 7: flags orphan `inheritance_pattern` and `_inheritance_pattern` postmeta left by a retired field name (removed on apply) and any classified subtype whose `inheritance` is empty or off its registered choices (review only; Check 1 reconciles against the taxonomy). Scan first, read only until applied.
   - mu-plugins/eic-subtype-maintenance.php
 
 ### Changed
 
+- **New header and page banner on every page (`site-header.css`, `header-banner.css`)**
+  - The banner image runs the full width of the page behind the logo and search, with the menu along its bottom edge.
+  - The home page has the same header without an image.
+  - On phones the logo, menu button, and search sit on the image too, so the page content starts higher on the screen.
+  - assets/css/site-header.css
+  - assets/css/header-banner.css
+  - assets/css/subtype-browser-filters.css
+
 - **One hover effect for every button (`main.css`)**
   - Buttons are solid blue and lift slightly with a soft shadow on hover, the same way everywhere. The home page, the header search, and the Reset and Clear buttons keep their own look.
   - assets/css/main.css
-  - assets/css/front-page.css
   - inc/content/filters/dr-filter.php
   - inc/content/filters/glossary-search-filter.php
   - inc/content/filters/search-filter.php
   - inc/content/filters/subtype-browser-filter.php
   - inc/content/loops/dr-posts.php
   - inc/content/loops/subtype-browser-loop.php
-  - inc/filters/search-filter.php
   - inc/search/platform-search-filter.php
   - inc/search/platform-search.css
   - inc/shortcodes/dataset-download.php
@@ -122,9 +131,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - assets/css/subtype-browser-filters.css
   - assets/css/variant-mechanism.css
 
-- **Header search button (`main.css`)**
+- **Header search button (`site-header.css`)**
   - The Search button has a white fill and a thinner border, matching the search field beside it.
-  - assets/css/main.css
+  - assets/css/site-header.css
 
 - **More space above the Subtype Browser totals on phones (`subtype-browser-filters.css`)**
   - The totals line no longer sits tight against the filter panel.
@@ -180,14 +189,56 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Section heading on every gene page, the structural record included.
   - templates/gene-fields-template.php
 
+### Removed
+
+- **In-page heroes on the three browsers (`subtype-browser-hero-shortcode.php`, `gene-browser-hero-shortcode.php`, `variant-mechanism-hero-shortcode.php`)**
+  - The page banner replaces them. The Gene Browser and Variant Mechanisms shortcodes now output the stats line only; the `[genes_hero]` shortcode, the hero image and fade fields, and their editor previews are gone.
+  - inc/shortcodes/subtype-browser-hero-shortcode.php
+  - inc/shortcodes/gene-browser-hero-shortcode.php
+  - inc/shortcodes/variant-mechanism-hero-shortcode.php
+  - inc/acf/subtype-browser-hero-fields.php
+  - inc/acf/gene-browser-hero-fields.php
+  - inc/acf/variant-mechanism-hero-fields.php
+  - assets/css/subtype-browser-hero.css
+  - assets/css/variant-mechanism-hero.css
+  - assets/css/subtype-browser-filters.css
+  - functions.php
+  - mu-plugins/eic-genes-hero-mask-preview.php
+  - mu-plugins/eic-gbx-hero-mask-preview.php
+  - mu-plugins/eic-vmech-hero-mask-preview.php
+
+- **Unused search filter file (`inc/filters/search-filter.php`)**
+  - A reserve copy of the search filter that nothing loaded.
+  - inc/filters/search-filter.php
+
 ### Fixed
 
-- **Browser pages and the Glossary on tablets and small laptops (`main.css`, `read-more.css`, `gene-browser-stats.css`)**
-  - Filters, tables, and cards stay inside the screen and line up with the text above them.
-  - The stats line under the page title wraps instead of being cut off.
+- **Site logo loads immediately (`functions.php`, `site-header.css`)**
+  - The logo no longer waits on a script to appear, and the header keeps its shape while it loads.
+  - functions.php
+  - assets/css/site-header.css
+
+- **Footer links line up on phones (`main.css`)**
+  - The footer's second list of links lines up on the left with the first.
   - assets/css/main.css
-  - assets/css/read-more.css
-  - assets/css/gene-browser-stats.css
+
+- **One set of page widths site-wide (`main.css`, `theme.json`, `front-page.css`)**
+  - Every page now lines up on the same two widths. The home page, card grids, entry-point cards, Dorsal Root list, and gene and subtype pages no longer sit on widths of their own.
+  - theme.json
+  - assets/css/main.css
+  - assets/css/front-page.css
+  - assets/css/entry-points.css
+  - assets/css/dr-loop.css
+  - assets/css/dr-showcase.css
+  - assets/css/gene-page.css
+
+- **Source button on glossary term pages (`functions.php`)**
+  - The button no longer appears a second time above the page.
+  - functions.php
+
+- **Browser pages and the Glossary on tablets and small laptops (`main.css`)**
+  - Filters, tables, and cards stay inside the screen and line up with the text above them.
+  - assets/css/main.css
 
 - **Empty "Clear gene set" bar on the Gene Browser (`gene-browser-table.php`)**
   - The bar now appears only when a gene set from search is active.

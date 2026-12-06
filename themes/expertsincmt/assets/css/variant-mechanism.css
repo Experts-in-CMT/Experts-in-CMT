@@ -20,7 +20,7 @@
   position: relative;
   left: 50%;
   width: 100vw;
-  max-width: 1180px;
+  max-width: var(--wp--style--global--wide-size, 1180px);
   transform: translateX(-50%);
   padding-inline: 12px;
   margin: 1.5rem 0 2.5rem;
@@ -33,12 +33,7 @@
   }
 }
 
-/* ---- Sticky column header (mirrors the gene browser) ----
-   Only the column-header bar (.vmech-headtable, styled below) is sticky; the
-   filter card scrolls away above it. The header's containing block is .vmech
-   (which the data table fills), so it pins below the admin bar through the whole
-   table and releases cleanly at the bottom, letting the page scroll into the
-   footer. */
+/* Sticky column header */
 
 /* ---- Filter card (matches the Subtype Browser filter aesthetic) ---- */
 .vmech-filter {
@@ -55,9 +50,7 @@
   box-shadow: 0 10px 30px rgb(14 42 84 / 5%);
 }
 
-/* ---- Header bar (standalone table, shares the data table's colgroup) ----
-   Inset 1px on each side so its columns sit over the data table, which lives
-   inside the tablewrap's 1px left/right border. */
+/* Header bar, inset 1px over the data table */
 .vmech-headtable {
   position: sticky;
   top: var(--vm-top, 0px);
@@ -233,9 +226,7 @@
 .vmech-tablewrap {
   margin-top: 0;
   border: 1px solid var(--border, #e2e6ea);
-  /* No top border: the navy header bar (.vmech-headtable, directly above) owns
-     the top edge and its rounded top corners. Only the bottom corners round
-     here. */
+  /* Bottom corners only */
   border-top: 0;
   border-radius: 0 0 var(--vm-radius) var(--vm-radius);
   /* clip (not hidden) keeps the rounded corners without creating a scroll
@@ -246,10 +237,7 @@
 .vmech-table {
   width: 100%;
   table-layout: fixed;
-  /* Separate (not collapse) so the header cells can carry their own top-corner
-     radius, which keeps the header rounded once it detaches from the
-     tablewrap's clip on sticking. Row dividers use only border-top, so there
-     is nothing to double against at spacing 0. */
+  /* Separate borders keep the header corners rounded */
   border-collapse: separate;
   border-spacing: 0;
   font-size: 14px;
@@ -263,11 +251,7 @@
 .vmech-col-conf { width: 16%; }
 .vmech-col-toggle { width: 8%; }
 
-/* The data table keeps a thead for screen-reader column association, but the
-   visible header is the separate .vmech-headtable above. Hide this one without
-   removing it from the accessibility tree, and take it out of flow so it does
-   not add a row to the top of the table (column widths come from the colgroup,
-   so the tbody is unaffected). */
+/* Hidden thead kept for screen readers */
 .vmech-table thead {
   position: absolute;
   width: 1px;
@@ -435,9 +419,7 @@
   color: var(--text, #1c2530);
 }
 
-/* Labels read in one voice with the "Mechanistic basis" label above and with the
-   gene browser's section labels: uppercase, letter-spaced, muted, bold. The prose
-   after each label is unchanged. */
+/* Labels: uppercase, letter-spaced, muted, bold */
 .vmech-detail__predlabel,
 .vmech-detail__ratlabel {
   font-weight: 700;
@@ -507,9 +489,7 @@
     justify-content: flex-start;
     gap: 0.75rem;
   }
-  /* The count is a status, not a third button: tuck it on its own line
-     above the CTAs (it was floating rogue beside Reset and clipping off
-     the card edge). order:-1 lifts it ahead of the buttons in the DOM. */
+  /* Count on its own line above the buttons */
   .vmech-count {
     flex-basis: 100%;
     order: -1;
@@ -520,10 +500,7 @@
     white-space: nowrap;
   }
 
-  /* ---- Stacked cards ----
-     Six fixed columns can't hold shape on a phone (the header wrapped one
-     letter per line and the pill/confidence/toggle collided), so each
-     subtype becomes its own card. The accordion still drives open/close. */
+  /* Stacked cards */
   .vmech-tablewrap {
     border: 0;
     border-radius: 0;
@@ -544,15 +521,11 @@
     display: block;
     width: auto;
   }
-  /* :not([hidden]) is load-bearing: a bare `tr { display:block }` would beat
-     the [hidden] attribute and force filtered-out rows and collapsed detail
-     rows to show. This keeps hide/show working. */
+  /* Hidden rows stay hidden */
   .vmech-table tr:not([hidden]) {
     display: block;
   }
-  /* Hidden rows (filtered out, or a collapsed detail) must stay hidden. The
-     unguarded `.vmech-row { display:flex }` below would otherwise force
-     filtered-out cards back into view, so pin [hidden] rows off explicitly. */
+  /* Hidden cards stay hidden */
   .vmech-table tr[hidden] {
     display: none !important;
   }

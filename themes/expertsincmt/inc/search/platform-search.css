@@ -203,9 +203,7 @@
     margin-top: 1rem;
 }
 
-/* Dead-end fallback: breathing room around Explore The Platform.
-   Padding, not margin — the section's own 2.5rem margin plus
-   sibling margin-collapse made a margin bump invisible. */
+/* Dead-end fallback: space around Explore The Platform */
 #ps-results-root .eic-entry-points {
     margin-top: 0;
     margin-bottom: 0;
@@ -213,9 +211,7 @@
     padding-bottom: 50px;
 }
 
-/* main.css forces h2 margins sitewide with !important (var(--h2-mb)
-   ≈ 4.5px), which silently beats any specificity — this must be
-   !important too; the ID scope then wins the importance tie. */
+/* Beats main.css's h2 margin */
 #ps-results-root .eic-entry-points__heading {
     margin-bottom: 50px !important;
 }
@@ -223,12 +219,7 @@
 
 /* ============================================================
    Platform Search Results – Identifier Buckets (pills)
-   ============================================================
-   Types, subtypes, and genes render as flowing pills in the same
-   classification family palette the Gene Browser and variant
-   mechanism tables use (hexes mirror .gbx-f-* — keep in sync).
-   Pills flow and wrap naturally, so no column breakpoints needed.
-*/
+   ============================================================ */
 
 .platform-search-results .ps-list {
   list-style: none;
@@ -316,14 +307,7 @@
   margin-bottom: 1.75rem;
 }
 
-/*
- * Results anatomy: the title is the anchor the reader decides on;
- * the source rides the same line as a muted "| The Dorsal Root"
- * suffix (outside the link). The theme's global block-gap pushes
- * large margins between sibling elements — zero it inside an item
- * so title and excerpt read as one unit (the between-item margin
- * provides the separation), then re-declare the small gaps below.
- */
+/* Result item: title, source and excerpt as one unit */
 .ps-group--content .ps-item > * {
   margin-block: 0;
 }
@@ -336,13 +320,7 @@
   white-space: nowrap; /* never break between the pipe and the name */
 }
 
-/*
- * Type scale (whole results page, one size per role):
- *   1.4rem  bucket headings
- *   1.15rem content titles (links)
- *   1.05rem source suffix
- *   0.95rem excerpt prose + identifier pills
- */
+/* Type scale */
 
 /* Content title (clickable) — same size as the grid links */
 .ps-group--content .ps-item__title {
@@ -362,12 +340,7 @@
 
 /* ============================================================
    Excerpt highlight (matched terms)
-   ============================================================
-   Unstyled <mark> falls back to the browser's fluorescent
-   yellow — this soft wash keeps the marker affordance while
-   speaking the site palette. box-decoration-break keeps the
-   wash intact when a term wraps across lines.
-*/
+   ============================================================ */
 
 mark.ps-highlight {
   background: #f9edc8;
@@ -424,11 +397,7 @@ mark.ps-highlight {
 
 /* ============================================================
    Bucket breathing room
-   ============================================================
-   Calibrated for the 5-item previews: buckets are one grid row
-   tall now, so the old 6rem gaps read as empty page and pushed
-   the Content bucket below the fold.
-*/
+   ============================================================ */
 
 .platform-search-results .ps-group {
   margin-top: 3.5rem;
@@ -450,13 +419,7 @@ mark.ps-highlight {
 
 /* ============================================================
    Mobile: restore the search type scale
-   ============================================================
-   main.css floors EVERYTHING to 18px !important below 600px and
-   expects components to opt back out with their own scoped
-   !important (see its wp-block-heading bump). Without this, the
-   results heading, group titles, and pills all render at body
-   size and the hierarchy disappears on phones.
-*/
+   ============================================================ */
 
 @media (max-width: 600px) {
   .ps-results-heading {
@@ -494,11 +457,7 @@ mark.ps-highlight {
 
 /* ============================================================
    Variant Bucket: One Line Per ClinVar Record
-   ============================================================
-   Gene pill, HGVS name with its one-letter form, cDNA, ClinVar
-   classification and review stars, then the links. Wraps on
-   narrow screens; the gene pill and name stay first.
-*/
+   ============================================================ */
 
 .ps-group--variant .ps-list {
   display: flex;

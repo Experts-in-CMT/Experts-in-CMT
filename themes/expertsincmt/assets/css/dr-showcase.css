@@ -23,7 +23,8 @@
 
 .eic-dr-spotlight {
   position: relative; /* anchor for the stretched title link */
-  max-width: 900px; /* align with the .dr-list column */
+  box-sizing: border-box;
+  max-width: var(--wp--style--global--content-size, 1000px); /* align with the .dr-list column */
   margin: 0 auto 2rem;
   padding: 1.5rem 1.75rem;
   background: var(--gl-card-bg, var(--bg, #fff));

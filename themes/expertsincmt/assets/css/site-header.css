@@ -1,0 +1,171 @@
+/**
+ * Copyright (c) 2025-2026 Kenneth Raymond
+ * All rights reserved.
+ *
+ * Part of the Experts in CMT platform.
+ * Do not copy, modify, or redistribute without permission.
+ */
+
+/*!
+ * ------------------------------------------------------------
+ * SITE HEADER
+ * ------------------------------------------------------------
+ */
+
+body {
+  --eic-shell: 1000px;
+  --eic-gutter: var(--wp--style--root--padding-left, var(--space-4));
+}
+
+@media (min-width: 1280px) {
+  body {
+    --eic-shell: var(--wp--style--global--wide-size, 1180px);
+  }
+}
+
+/* Logo and search on top, nav at the hero bottom */
+@media (min-width: 600.02px) {
+  header.wp-block-template-part {
+    display: grid;
+    grid-template-columns:
+      minmax(var(--eic-gutter), 1fr)
+      minmax(0, var(--eic-shell))
+      minmax(var(--eic-gutter), 1fr);
+    grid-template-rows: auto 1fr auto;
+    align-items: center;
+  }
+
+  header.wp-block-template-part > .wp-block-spacer,
+  header.wp-block-template-part > .wp-block-separator,
+  header .stk-88dc9f4,
+  header .stk-bd0b7b2,
+  header .stk-cee3b4d,
+  header .stk-5e4c253,
+  header .stk-9ec6e51 .wp-block-spacer,
+  header .stk-3a29f7c {
+    display: none;
+  }
+
+  header .stk-1ce9f57,
+  header .stk-1ce9f57-column,
+  header .stk-454b6a7,
+  header .stk-454b6a7 > .stk-row {
+    display: contents;
+  }
+
+  header .stk-15a7156,
+  header .stk-9a351a9,
+  header .stk-9ec6e51 {
+    grid-row: 1;
+    z-index: 2;
+    flex: none;
+    width: auto;
+    max-width: none;
+    min-width: 0;
+    padding-block: var(--space-3);
+  }
+
+  header .stk-15a7156 {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  header .stk-9ec6e51 {
+    grid-column: 2;
+    justify-self: end;
+    width: min(340px, 45vw);
+  }
+
+  header .stk-9ec6e51 .wp-block-search__inside-wrapper {
+    flex-direction: row;
+  }
+
+  header .stk-9ec6e51 .wp-block-search__button {
+    width: auto;
+  }
+
+  header .stk-9a351a9 {
+    grid-column: 2;
+    grid-row: 3;
+    padding-block: 0;
+  }
+
+  header .stk-9a351a9 .wp-block-navigation,
+  header .stk-9a351a9 .wp-block-navigation__container {
+    justify-content: flex-start;
+    gap: var(--space-5);
+  }
+
+  header .stk-9a351a9 .wp-block-navigation__container {
+    margin-bottom: 0;
+  }
+
+  header .stk-15a7156 .stk-column-wrapper,
+  header .stk-9a351a9 .stk-column-wrapper,
+  header .stk-9ec6e51 .stk-column-wrapper {
+    margin: 0 !important;
+  }
+
+  header .custom-logo {
+    width: 135px;
+    height: auto;
+  }
+
+  header > .stk-9690350 {
+    grid-column: 1 / -1;
+    grid-row: 1 / 4;
+    align-self: stretch;
+  }
+}
+
+/* Search button */
+header .header-search .wp-block-search__button {
+  border-width: 1px;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+header .header-search .wp-block-search__button:not(:hover):not(:focus-visible) {
+  background-color: var(--bg);
+}
+
+/* Phone: logo and search on the image */
+@media (max-width: 600px) {
+  header.wp-block-template-part {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 0 !important;
+  }
+
+  header.wp-block-template-part > .wp-block-spacer,
+  header.wp-block-template-part > .wp-block-separator {
+    display: none;
+  }
+
+  header .stk-1ce9f57 {
+    grid-row: 1;
+    grid-column: 1;
+    position: relative;
+    z-index: 2;
+    padding: 30px var(--eic-gutter) 0;
+  }
+
+  header .stk-1ce9f57 .stk-column-wrapper,
+  header .stk-454b6a7 .stk-column-wrapper {
+    margin-inline: 0 !important;
+  }
+
+  header .stk-454b6a7 {
+    right: var(--eic-gutter) !important;
+  }
+
+  /* Logo row height */
+  header .stk-15a7156 {
+    min-height: 80px;
+  }
+
+  header > .stk-9690350 {
+    grid-row: 1 / span 2;
+    grid-column: 1;
+  }
+}

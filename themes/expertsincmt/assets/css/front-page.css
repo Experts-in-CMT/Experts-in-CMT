@@ -31,8 +31,8 @@ body:has(.eic-front) .header-banner {
   box-sizing: border-box;
   padding-block: var(--space-6) calc(var(--space-6) * 2);
   padding-inline: max(
-    var(--space-4),
-    calc((100% - 1160px) / 2 + var(--space-4))
+    var(--eic-gutter),
+    calc((100% - var(--eic-shell)) / 2)
   );
 }
 .eic-front > section > :last-child {
@@ -150,6 +150,12 @@ body:has(.eic-front) .header-banner {
   font-weight: 600;
   cursor: pointer;
 }
+.eic-front .ps-btn:hover,
+.eic-front .ps-btn:focus {
+  background: var(--bg);
+  color: var(--primary);
+  box-shadow: var(--front-btn-shadow);
+}
 .eic-front .genes-totals-inline {
   display: flex;
   flex-wrap: wrap;
@@ -247,18 +253,33 @@ body:has(.eic-front) .header-banner {
   border: 1px solid var(--primary);
   border-radius: var(--radius-ctrl);
 }
+.eic-front__btn,
+.eic-front .ps-btn {
+  transition: background-color 0.15s ease, color 0.15s ease,
+    box-shadow 0.25s ease;
+}
 .eic-front__btn:hover,
 .eic-front__btn:focus {
   background: var(--primary);
   color: var(--bg);
-  text-decoration: none;
-}
-.eic-front__btn:focus {
   box-shadow: var(--front-btn-shadow);
+  text-decoration: none;
 }
 .eic-front__btn--primary {
   background: var(--primary);
   color: var(--bg);
+}
+
+/* Sticky highlight (front-page.js) */
+.eic-front .has-current .eic-front__btn {
+  background: var(--bg);
+  color: var(--primary);
+  box-shadow: none;
+}
+.eic-front .has-current .eic-front__btn.is-current {
+  background: var(--primary);
+  color: var(--bg);
+  box-shadow: var(--front-btn-shadow);
 }
 
 /* ---- Button groups ---- */

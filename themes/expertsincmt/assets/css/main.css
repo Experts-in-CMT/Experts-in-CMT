@@ -524,28 +524,24 @@ a.wp-block-button__link {
   text-align: center;
   text-transform: uppercase;
   text-decoration: none;
-  transition: background-color 0.15s ease, color 0.15s ease,
-    border-color 0.15s ease, transform 0.12s ease, box-shadow 0.12s ease;
   cursor: pointer;
 }
 
 /* Buttons: hover */
+button,
+input[type="submit"],
+input[type="button"],
+a.button,
+a.wp-block-button__link,
 .wp-element-button,
 .stk-block .stk-button,
-.eic-front__btn,
 .dr-more,
 .dr-feature__more {
   transition: background-color 0.15s ease, color 0.15s ease,
     border-color 0.15s ease, transform 0.12s ease, box-shadow 0.12s ease;
 }
 
-.button:hover,
-.wp-element-button:hover,
-.stk-button:hover,
-.eic-front__btn:hover,
-.dr-more:hover,
-.dr-feature__more:hover,
-.back-to-top.is-visible:hover {
+:is(.button, .wp-element-button, .stk-button, .dr-more, .dr-feature__more, .back-to-top.is-visible):not(.eic-front *):not(a:not([href])):hover {
   transform: translateY(var(--btn-lift, -1px));
   box-shadow: 0 8px 20px rgb(14 42 84 / 18%);
   text-decoration: none;
@@ -558,29 +554,13 @@ a.wp-block-button__link {
 }
 
 /* Buttons: blue fill */
-:is(.button, .wp-element-button, .stk-button, .dr-more, .dr-feature__more, .back-to-top):not(.eic-front *):not(header .wp-block-search__button):not(#dr-reset) {
+:is(.button, .wp-element-button, .stk-button, .dr-more, .dr-feature__more):not(.eic-front *):not(header .wp-block-search__button):not(#dr-reset):not(a:not([href])) {
   background-color: var(--primary) !important;
   color: #ffffff !important;
   border-color: var(--primary) !important;
 }
 .stk-button:not(.eic-front *) .stk-button__inner-text {
   color: #ffffff !important;
-}
-
-/* Reset buttons */
-button.gbx-reset,
-button.vmech-reset {
-  background-color: #fff5f5;
-  color: #8b1b1b;
-  border: 1.5px solid #f1bbbb;
-}
-button.gbx-reset:hover,
-button.gbx-reset:focus,
-button.vmech-reset:hover,
-button.vmech-reset:focus {
-  background-color: #fbecec;
-  border-color: #d33;
-  color: #8b1b1b;
 }
 
 /* Stackable hover filter off */
@@ -852,8 +832,6 @@ h2.wp-block-heading {
 
 /* ==================================================
    Shared loop card base (.dr-grid / .dr-card) — also used by the
-   genes and glossary grids. The Dorsal Root teaser section styles
-   moved to their own dr-feature namespace in section-dorsal-root.css.
    ================================================== */
 
 .dr-grid {
@@ -895,14 +873,6 @@ h2.wp-block-heading {
   text-transform: uppercase;
   font-size: 0.9rem;
 }
-.dr-more:hover,
-.dr-more:focus-visible {
-  outline: none;
-  background-color: #174777;
-  color: #fff;
-  border-color: #174777;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .dr-card,
   .dr-more {
@@ -910,10 +880,7 @@ h2.wp-block-heading {
   }
 }
 
-/* ============= The Dorsal Root — Query Loop cards (equal height) ====================
-   ========= Because all cards should always be the same height as one another ====
-   ===========================Kenny Approved========================================
-   =================================================================================*/
+/* The Dorsal Root — Query Loop cards (equal height) */
 
 .dr-blog .wp-block-post,
 .wp-block-query .wp-block-post {
@@ -1238,7 +1205,7 @@ h2.wp-block-heading {
 }
 
 /* Tablet: rows render as 2-up */
-@media (max-width: 1339.98px) {
+@media (max-width: 1279.98px) {
   .dr-row {
     grid-template-columns: repeat(2, var(--dr-col));
   }
@@ -1356,9 +1323,7 @@ h2.wp-block-heading {
   }
 }
 
-/* Mobile: tuck the floating button tighter into the corner and shrink it
-   so it covers less content while scrolling (it's position:fixed, so it
-   floats over whatever is behind it). */
+/* Mobile: smaller, tighter to the corner */
 @media (max-width: 600px) {
   .back-to-top {
     right: 14px;
@@ -1396,11 +1361,15 @@ h2.wp-block-heading {
   --dr-col: 400px;
 } /* optimal: 380–400 */
 
+/* Three across fills the wide container */
+@media (min-width: 1280px) {
+  .dr-grid {
+    --dr-col: calc((var(--wp--style--global--wide-size, 1180px) - 2 * var(--dr-gap)) / 3);
+  }
+}
+
 /* =========================================================
      Z-LAYER + NO-CLIP SAFETY NET
-   - Keeps nav dropdowns above the header banner
-   - Prevents Stackable wrappers from clipping submenus
-   - DO NOT SPLIT these rules; they must live together
    ========================================================= */
 
 /* Nav block (“Nav” Stackable block) */
@@ -1563,9 +1532,6 @@ h2.wp-block-heading {
   line-height: 1.5;
   min-block-size: 48px;
   border-radius: 16px;
-  border: 1.5px solid #f1bbbb;
-  background: #fff5f5;
-  color: #8b1b1b;
   font-size: 16px;
   font-weight: 600;
   letter-spacing: 2px;
@@ -1577,8 +1543,6 @@ h2.wp-block-heading {
 }
 #dr-reset.wp-block-button__link:hover,
 #dr-reset.wp-block-button__link:focus {
-  background-color: #fbecec;
-  border-color: #d33;
   text-decoration: none;
 }
 
@@ -1657,9 +1621,7 @@ h2.wp-block-heading {
 /* mobile tuning: lower the offset for short screens */
 @media (max-width: 600px) {
   .genes-totals {
-    /* Lifted above the (DOM-later) sort toolbar via relative offset.
-       A bit more lift opens the cramped gap below the totals line and
-       trims the roomier gap above it, balancing the two. */
+    /* Lifted above the sort toolbar */
     top: -80px;
     font-size: clamp(0.9rem, 2vw + 0.6rem, 1.1rem);
   }
@@ -1717,7 +1679,7 @@ h2.wp-block-heading {
 
 .eic-block {
   position: relative;
-  margin: 0 1rem 0.05rem;
+  margin: 0 0 0.05rem;
   padding-top: 50px; /* 50px breathing room above divider */
   opacity: 1;
   border-top: 0;
@@ -1946,7 +1908,7 @@ h2.wp-block-heading {
    UPDATED LINE
    ============================================================ */
 .eic-updated {
-  margin: 2rem 1rem 0.5rem;
+  margin: 2rem 0 0.5rem;
   font-size: 0.95rem;
   color: rgba(29, 42, 51, 0.7);
 }
@@ -1958,9 +1920,6 @@ h2.wp-block-heading {
 
 /* =========================================================
    RESULTS-LEVEL SORT TOOLBAR — centered, card-width, matched UI
-   - Lives under totals, above grid
-   - Right-aligned label, inline select + CLEAR
-   - Select matches CLEAR button height/shape
    ========================================================= */
 
 /* Tweak if your card width differs */
@@ -2031,23 +1990,12 @@ h2.wp-block-heading {
   padding: 0.55em 1.25em;
   min-block-size: 40px;
   border-radius: 14px;
-  border: 1.25px solid #f1bbbb;
-  background: #fff5f5;
-  color: #8b1b1b;
   font-size: 14px;
   font-weight: 600;
-  letter-spacing: normal;
-  text-transform: none;
   text-decoration: none;
   cursor: pointer;
   margin-left: 2px;
 }
-.genes-sort--results .genes-sort__clear:hover,
-.genes-sort--results .genes-sort__clear:focus {
-  background-color: #fbecec;
-  border-color: #d33;
-}
-
 /* Responsive tuning */
 @media (max-width: 1024px) {
   :root {
@@ -2265,7 +2213,6 @@ h2.wp-block-heading {
   text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
-
 }
 
 /* ========== Primary Button (SEARCH) ========== */
@@ -2280,19 +2227,6 @@ h2.wp-block-heading {
   background: var(--primary);
   color: #fff;
   border-color: var(--primary);
-}
-
-/* ========== Secondary Button (RESET) ========== */
-.site-searchwrap .site-search__reset {
-  border: 1.5px solid #f1bbbb;
-  background: #fff5f5;
-  color: #8b1b1b;
-}
-
-.site-searchwrap .site-search__reset:hover,
-.site-searchwrap .site-search__reset:focus {
-  background: #fbecec;
-  border-color: #d33;
 }
 
 /* ========== WordPress / Gutenberg Adjustment ========== */
@@ -2366,7 +2300,6 @@ h2.wp-block-heading {
   text-transform: uppercase !important;
   text-decoration: none !important;
   cursor: pointer !important;
-
 }
 
 /* Hover + focus */
@@ -2405,9 +2338,6 @@ h2.wp-block-heading {
 
 /* ============================================================
    GLOBAL LINK STYLE + HOVER SCALE ANIMATION
-   Underlines all links, and applies a subtle scale animation on
-   hover/focus to every anchor site-wide (links are inline-block
-   so the transform can render). Intentional global behavior.
    ============================================================ */
 a {
   text-decoration: underline;
@@ -2430,9 +2360,6 @@ a:focus {
 
 /* ============================================================
    HARD-EXEMPT PRIMARY NAV FROM GLOBAL LINK EFFECTS
-   Applies to:
-     - Parent menu buttons (.wp-block-navigation-item__content as <button>)
-     - Regular anchor links (.wp-block-navigation-item__content as <a>)
    ============================================================ */
 
 .wp-block-navigation button.wp-block-navigation-item__content,
@@ -2502,12 +2429,7 @@ a.dr-more:not([href]):focus {
   }
 }
 
-/* === Mobile: prose heading hierarchy ===
-   The `body * { 18px }` floor above flattens headings to body size. Bump
-   the block-editor prose headings (.wp-block-heading) back above body so
-   sections read as headings. Scoped to .wp-block-heading so the dialed
-   BEM component titles (card / hero / list / banner __title) are NOT
-   touched and keep their own sizing. */
+/* Mobile: prose heading hierarchy */
 @media (max-width: 600px) {
   h2.wp-block-heading {
     font-size: clamp(1.5rem, 5vw, 1.7rem) !important;
@@ -2525,10 +2447,7 @@ a.dr-more:not([href]):focus {
   .genes-totals {
     margin-top: -150px !important; /* pulls it upward */
     margin-bottom: 125px !important; /* keeps breathing room above cards */
-    /* 22px wrapped this summary to four lines on a phone, and the fourth
-       line ("Gene") hung down onto the sort toolbar's "Sort by" label.
-       18px (mobile body size) holds it to three lines, so it clears the
-       sort without moving the top toward the filter above it. */
+    /* Three lines on a phone */
     font-size: 18px !important;
     font-weight: 500 !important;
     line-height: 1.4 !important;
@@ -2549,14 +2468,6 @@ a.dr-more:not([href]):focus {
 
 /* ===========================================
               MOBILE HEADER LAYOUT
-   ------------------------------------------
-   Rebuilt (2026-07): logo top-left, hamburger
-   pinned + vertically centered at top-right, and
-   a full-width search on its own line. Replaces
-   the old -175px search / -75px hamburger lifts,
-   which assumed one fixed header height and
-   overlapped the tagline (and menu tap targets)
-   on narrower devices.
    =========================================== */
 @media (max-width: 600px) {
   header.wp-block-template-part {
@@ -2651,9 +2562,7 @@ a.dr-more:not([href]):focus {
     box-sizing: border-box !important;
   }
 
-  /* Hamburger row: pinned to the header's top-right corner and vertically
-     centered against the logo band, so it can't drift onto the tagline or
-     eat taps (both of which the old -75px lift caused). */
+  /* Hamburger row: top-right, centered on the logo */
   .stk-454b6a7 {
     position: absolute !important;
     top: 30px !important;
@@ -2677,10 +2586,7 @@ a.dr-more:not([href]):focus {
   }
 }
 
-/* ===== MOBILE SPACER REDUCTION (≤600px) =====
-   Fixed 50px / 100px content spacers around the related-section buttons
-   and the Dorsal Root feature read as huge empty voids on a phone. Shrink
-   just those (not the small 12px paragraph spacers, and not desktop). */
+/* MOBILE SPACER REDUCTION (≤600px) */
 @media (max-width: 600px) {
   .entry-content .wp-block-spacer[style*="height:100px"] {
     height: 36px !important;
@@ -2692,10 +2598,7 @@ a.dr-more:not([href]):focus {
   }
 }
 
-/* ===== LONG-URL WRAPPING (all widths) =====
-   Raw URLs (e.g. lab test-catalog links) have no natural break points and
-   run off a narrow content column, clipping and forcing horizontal scroll.
-   Allow them to wrap. */
+/* LONG-URL WRAPPING (all widths) */
 .entry-content,
 .wp-block-post-content,
 .entry-content li,
@@ -2766,8 +2669,6 @@ a.dr-more:not([href]):focus {
 
 /* ============================================================
    MOBILE FOOTER LEGAL ALIGNMENT (≤600px)
-   Overrides Gutenberg’s .has-text-align-center class inside the
-   Stackable footer column to force left alignment on small screens.
    ============================================================ */
 @media (max-width: 600px) {
   .stk-block-column .has-text-align-center {
@@ -2865,12 +2766,7 @@ a.dr-more:not([href]):focus {
   }
 }
 
-/* === Kill the sitewide horizontal wiggle ===
-   Full-bleed sections (header-banner and friends) size with 100vw,
-   which includes the scrollbar width and so overhangs the layout
-   viewport by ~12px — a horizontal scroll wiggle on phones.
-   Clip the axis globally: clip (not hidden) creates no scroll
-   container, so position: sticky descendants keep working. */
+/* Kill the sitewide horizontal wiggle */
 html,
 body {
   overflow-x: clip;
@@ -2882,6 +2778,7 @@ body {
 }
 
 .vmech-filter__label,
+.gbx-search-label,
 .genesdb-filter-wrap .genes-filter__field--search .genes-filter__label {
   display: block;
   margin: 0 0 8px;
@@ -2903,12 +2800,42 @@ body {
   }
 }
 
-/* Header search button */
-header .header-search .wp-block-search__button {
-  border-width: 1px;
-  text-transform: none;
-  letter-spacing: normal;
+/* Footer: links left on phones */
+@media (max-width: 600px) {
+  footer .stk-9dc6eff-inner-blocks,
+  footer .stk-9dc6eff-inner-blocks p {
+    text-align: left !important;
+  }
 }
-header .header-search .wp-block-search__button:not(:hover):not(:focus-visible) {
-  background-color: var(--bg);
+
+/* Reset buttons */
+button.gbx-reset,
+button.vmech-reset,
+#dr-reset.wp-block-button__link,
+.dr-filter .dr-filter-buttons .wp-block-button__link#dr-reset,
+.genes-sort--results .genes-sort__clear,
+.site-searchwrap .site-search__reset,
+form.site-search[data-loop="dr"] .site-search__reset,
+form.site-search[data-loop="gl"] .site-search__reset,
+.genesdb-filter-wrap .genes-filter__link {
+  border: 1.5px solid #f1bbbb;
+  background: #fff5f5;
+  color: #8b1b1b;
+}
+:is(
+  button.gbx-reset,
+  button.vmech-reset,
+  #dr-reset.wp-block-button__link,
+  .genes-sort--results .genes-sort__clear,
+  .site-searchwrap .site-search__reset,
+  form.site-search[data-loop="dr"] .site-search__reset,
+  form.site-search[data-loop="gl"] .site-search__reset,
+  .genesdb-filter-wrap .genes-filter__link
+):is(:hover, :focus) {
+  background-color: #fbecec;
+  border-color: #d33;
+  color: #8b1b1b;
+}
+.genes-sort--results .genes-sort__clear {
+  border-width: 1.25px;
 }

@@ -29,9 +29,8 @@
   left: 50%;
   z-index: 2;
   width: 100vw;
-  max-width: 1180px;
+  max-width: var(--wp--style--global--wide-size, 1180px);
   transform: translateX(-50%);
-  margin-top: -32px;
   padding-inline: 12px;
 }
 
@@ -40,7 +39,7 @@
 }
 
 .genesdb-filter-wrap .genes-filter__bar {
-  max-width: 1180px;
+  max-width: var(--wp--style--global--wide-size, 1180px);
   margin-inline: auto;
   padding: 1.5rem;
   background: var(--bg);
@@ -48,15 +47,6 @@
   border-radius: 28px 0 28px 28px;
   box-shadow: 0 10px 30px rgb(14 42 84 / 5%);
 }
-
-/* Previous 2×2 grid layout preserved for reference.
-.genesdb-filter-wrap .genes-filter__row {
-  display: grid;
-  gap: 16px;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  align-items: end;
-}
-*/
 
 .genesdb-filter-wrap .genes-filter__row {
   display: flex;
@@ -93,32 +83,8 @@
   display: none;
 }
 
-/* Previous desktop 2×2 select layout preserved for reference.
-@media (min-width: 768px) {
-  .genesdb-filter-wrap .genes-filter__hr {
-    display: none;
-  }
-
-  .genesdb-filter-wrap .genes-filter__field:nth-of-type(1) {
-    grid-column: 1 / span 6;
-  }
-  .genesdb-filter-wrap .genes-filter__field:nth-of-type(2) {
-    grid-column: 7 / span 6;
-  }
-  .genesdb-filter-wrap .genes-filter__field:nth-of-type(3) {
-    grid-column: 1 / span 6;
-  }
-  .genesdb-filter-wrap .genes-filter__field:nth-of-type(4) {
-    grid-column: 7 / span 6;
-  }
-  .genesdb-filter-wrap .genes-filter__field--search {
-    grid-column: 1 / -1;
-  }
-}
-*/
-
 /* Labels (visually hidden, still accessible) */
-.genesdb-filter-wrap .genes-filter__label {
+.genesdb-filter-wrap .genes-filter__label:not(.genes-filter__field--search *) {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -128,15 +94,6 @@
   clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
-}
-
-/* Search label is visible */
-.genesdb-filter-wrap .genes-filter__field--search .genes-filter__label {
-  position: static;
-  width: auto;
-  height: auto;
-  overflow: visible;
-  clip-path: none;
 }
 
 .genesdb-filter-wrap .genes-filter__actions {
@@ -232,9 +189,7 @@
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 20%, transparent);
 }
 
-/* Variant mechanism flags (LoF / GoF): the second/last flag fieldset in
-   the filter, laid side by side on its own full-width line. Scoped by
-   :last-of-type so no extra markup class is needed. */
+/* Variant mechanism flags: own full-width line */
 .genesdb-filter-wrap fieldset.genes-filter__field--flags:last-of-type {
   flex-basis: 100%;
   min-width: 100%;
@@ -251,9 +206,7 @@
     min-width: 100%;
     flex-direction: row;
     flex-wrap: wrap;
-    /* Left-align the Mito / ARS / Unknown checks so they line up with the
-       LoF / GoF flags below (which are already flex-start), instead of each
-       wrapped row centering on its own. */
+    /* Checks left-aligned with the flags below */
     justify-content: flex-start;
     gap: 6px 18px;
   }
@@ -305,35 +258,18 @@
   line-height: 1.2;
   min-block-size: 48px;
   border-radius: 16px;
-  border: 1.5px solid #f1bbbb;
-  background: #fff5f5;
-  color: #8b1b1b;
   font-size: 15px;
   font-weight: 600;
-  letter-spacing: normal;
-  text-transform: none;
   text-decoration: none;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease,
     border-color 0.15s ease;
 }
 
-.genesdb-filter-wrap .genes-filter__link:hover,
-.genesdb-filter-wrap .genes-filter__link:focus {
-  background-color: #fbecec;
-  border-color: #d33;
-}
-
 /* Anchor offset */
 #genes-filter {
   scroll-margin-top: 90px;
 }
-
-/* NOTE: A `.genesdb-filter-wrap .genes-sort*` block was removed here as
-   dead CSS. The sort toolbar (`.genes-sort--results`) is emitted by the
-   separate [genes_loop] shortcode OUTSIDE `.genesdb-filter-wrap`, so
-   these scoped rules never matched; the toolbar is styled by the
-   unscoped `.genes-sort--results` rules in main.css. */
 
 /* =========================================================
    Responsive
@@ -362,8 +298,8 @@
 
 @media (max-width: 600px) {
   .genesdb-filter-wrap {
-    margin-top: -20px;
     padding-inline: 0;
+    padding-bottom: var(--space-5);
   }
 
   .genesdb-filter-wrap .genes-filter__bar {
@@ -421,12 +357,5 @@
   .genesdb-filter-wrap .genes-sort__clear {
     min-block-size: 36px;
     font-size: 13px;
-  }
-}
-
-/* Space above the totals line on phones */
-@media (max-width: 600px) {
-  .genesdb-filter-wrap {
-    padding-bottom: var(--space-5);
   }
 }

@@ -20,7 +20,7 @@
 
 .dr-list {
   width: 100%;
-  max-width: 900px;
+  max-width: var(--wp--style--global--content-size, 1000px);
   margin-inline: auto;
 }
 
@@ -61,10 +61,7 @@
   box-shadow: inset 0 0 0 1px rgb(20 42 84 / 6%);
 }
 
-/* Absolutely fill the aspect-ratio frame. WordPress adds width/height
-   attributes to the thumbnail and its global styles set img{height:auto},
-   which left the image shorter than the frame (a gap below it). Pinning
-   the image to the frame's edges guarantees it fills the box. */
+/* Fill the aspect-ratio frame */
 .dr-list__media img {
   position: absolute;
   inset: 0;

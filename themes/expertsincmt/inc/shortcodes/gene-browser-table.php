@@ -384,7 +384,7 @@ add_shortcode("gene_browser", function ($atts = []) {
     ob_start();
     ?>
 <style>
-.gbx{--gp:var(--primary,#174777);--gpl:var(--primary-light,#5ea0c9);--gtx:var(--text,#1c2530);--gmut:var(--muted,#6b7480);--gbd:var(--border,#e2e6ea);--gbg:var(--bg,#f6f8fa);--gr:14px;--gmono:"Fira Code",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;position:relative;left:50%;width:100vw;max-width:1180px;transform:translateX(-50%);padding-inline:12px;color:var(--gtx);margin:1.5rem 0 2.5rem;font-family:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.gbx{--gp:var(--primary,#174777);--gpl:var(--primary-light,#5ea0c9);--gtx:var(--text,#1c2530);--gmut:var(--muted,#6b7480);--gbd:var(--border,#e2e6ea);--gbg:var(--bg,#f6f8fa);--gr:14px;--gmono:"Fira Code",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;position:relative;left:50%;width:100vw;max-width:var(--wp--style--global--wide-size,1180px);transform:translateX(-50%);padding-inline:12px;color:var(--gtx);margin:1.5rem 0 2.5rem;font-family:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .gbx *{box-sizing:border-box}
 .gbx-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .gbx-filter{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;padding:1.25rem 1.5rem;background:var(--gbg);border:1px solid var(--gbd);border-radius:28px 0 28px 28px;box-shadow:0 10px 30px rgb(14 42 84 / 5%)}
@@ -400,7 +400,6 @@ add_shortcode("gene_browser", function ($atts = []) {
 .gbx-detail__body a:focus-visible,.gbx-func summary:focus-visible,.gbx-ids summary:focus-visible{outline:2px solid var(--gp);outline-offset:2px;border-radius:2px}
 .gbx-group{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:0;padding:0;border:0}
 .gbx-legend{width:100%;margin:0 0 2px;padding:0;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gmut)}
-.gbx-legend--search{display:block;margin-bottom:8px;font-size:14px}
 .gbx-check{display:inline-flex;align-items:center;gap:8px;font-size:14px;line-height:1.2;cursor:pointer;user-select:none;color:var(--gtx)}
 .gbx-check input{width:18px;height:18px;margin:0;border-radius:5px;accent-color:var(--gp);cursor:pointer}
 .gbx-check .gbx-ct{color:var(--gmut);font-variant-numeric:tabular-nums}
@@ -548,7 +547,7 @@ add_shortcode("gene_browser", function ($atts = []) {
 <div class="gbx" data-total="<?php echo (int) $total_genes; ?>">
   <div class="gbx-filter" id="gbx-filter" role="search">
     <label class="gbx-filter__search">
-      <span class="gbx-legend gbx-legend--search">Search the Browser</span>
+      <span class="gbx-search-label">Search the Browser</span>
       <input type="search" class="gbx-search" placeholder="ex: MFN2, mitofusin 2, 1p36.22, HGNC:16877…" autocomplete="off" spellcheck="false" />
     </label>
 

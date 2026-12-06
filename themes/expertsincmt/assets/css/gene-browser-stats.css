@@ -60,15 +60,17 @@
   max-width: calc(100vw - 4rem);
 }
 
+@media (max-width: 1279.98px) {
+  .header-banner__intro .gbx-stats .gbx-hero__stat-divider,
+  .header-banner__intro .vmech-stats .vmech-hero__stat-divider {
+    display: none;
+  }
+}
+
 @media (min-width: 600.02px) and (max-width: 1279.98px) {
   .header-banner__intro .gbx-stats .gbx-hero__stats,
   .header-banner__intro .vmech-stats .vmech-hero__stats {
     max-width: 62vw;
-  }
-
-  .header-banner__intro .gbx-stats .gbx-hero__stat-divider,
-  .header-banner__intro .vmech-stats .vmech-hero__stat-divider {
-    display: none;
   }
 }
 
@@ -81,4 +83,17 @@
 .header-banner__intro p + .gbx-stats,
 .header-banner__intro p + .vmech-stats {
   margin-top: var(--space-2);
+}
+
+@media (max-width: 600px) {
+  .header-banner__intro .gbx-stats .gbx-hero__stats,
+  .header-banner__intro .vmech-stats .vmech-hero__stats {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .header-banner__intro .gbx-stats .gbx-hero__stat,
+  .header-banner__intro .vmech-stats .vmech-hero__stat {
+    white-space: normal;
+  }
 }

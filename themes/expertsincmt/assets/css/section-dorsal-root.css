@@ -48,16 +48,7 @@
   align-items: center;
   line-height: 1.1;
   background: transparent;
-  text-transform: none;
   font-size: 0.9rem;
-}
-
-.dr-feature__more:hover,
-.dr-feature__more:focus-visible {
-  outline: none;
-  background-color: #174777;
-  color: #fff;
-  border-color: #174777;
 }
 
 /* Exempt from the global underline-on-hover rule */
@@ -68,10 +59,7 @@
   text-decoration: none !important;
 }
 
-/* Mobile: collapse the header wrapper so title, cards, and button become
-   one vertical stack, then reorder to title -> cards -> button. The desktop
-   row (title left, button top-right) squeezed the title into three lines on
-   a phone; this reads far better. (2026-07) */
+/* Mobile: title, cards, button */
 @media (max-width: 600px) {
   .dr-feature {
     display: flex;
@@ -123,11 +111,7 @@
   }
 }
 
-/* Tablet (2-column range): when the card count is odd, the last card is
-   orphaned in the left slot with dead space beside it. Span it across both
-   columns and re-center it at single-column width so it sits centered under
-   the pair above. Below 680px it's a single column and at 1024px+ all three
-   share one row, so neither needs this. (2026-07) */
+/* Tablet: odd last card spans both columns */
 @media (min-width: 680px) and (max-width: 1023px) {
   .dr-feature__card:last-child:nth-child(odd) {
     grid-column: 1 / -1;

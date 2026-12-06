@@ -85,7 +85,7 @@
 
 @media (min-width: 1280px) {
   .wp-block-group.eic-lead-row {
-    max-width: 1180px;
+    max-width: var(--wp--style--global--wide-size, 1180px);
     grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
     grid-template-rows: auto 1fr auto;
     row-gap: 0;
