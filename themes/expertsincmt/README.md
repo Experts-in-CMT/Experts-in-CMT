@@ -54,7 +54,7 @@ The genetic records are curated by hand from the primary genetic and clinical li
 
 ## Versioning
 
-Current release: **4.1.0**. Changes are tracked in [CHANGELOG.md](CHANGELOG.md), following the [Keep a Changelog](https://keepachangelog.com) format and [Semantic Versioning](https://semver.org).
+Current release: **6.0.0**. Changes are tracked in [CHANGELOG.md](CHANGELOG.md), following the [Keep a Changelog](https://keepachangelog.com) format and [Semantic Versioning](https://semver.org).
 
 ## License
 
